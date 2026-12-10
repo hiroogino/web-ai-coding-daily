@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-10",
+  "title": "【2026/12/10 Web開発＆AIコーディング デイリーレポート】",
+  "sample": true,
+  "intro": "これはサンプル号です。表示の確認用に置いてあり、実在のX投稿は含みません。初回の実号を data/2026-12-10.json として上書きすると、このサンプルは消えます。",
+  "top3": [
+    {
+      "headline": "【サンプル】トップ記事の見出しがここに入ります",
+      "summary": "1〜2行の要約がここに入ります。この号は表示確認用の見本で、実際のX投稿ではありません。",
+      "tips": "実用Tipsがここに入ります。再現できる手順や設定を一文で書きます。",
+      "lang": "en"
+    },
+    {
+      "headline": "【サンプル】2本目の見出し",
+      "summary": "要約のサンプルです。英語の一次情報を優先して選びます。",
+      "tips": "Tipsのサンプルです。",
+      "lang": "en"
+    },
+    {
+      "headline": "【サンプル】3本目の見出し",
+      "summary": "要約のサンプルです。国内開発者の実践事例が入る日もあります。",
+      "tips": "Tipsのサンプルです。",
+      "lang": "ja"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Web開発トレンド",
+      "items": [
+        {
+          "headline": "【サンプル】フレームワークの話題の見出し",
+          "summary": "Next.js・React・TypeScript・Tailwind・Astro・Svelte・React Router などの動向が入ります。",
+          "tips": "変更点の確認方法や移行手順など、すぐ試せる内容を書きます。",
+          "lang": "en",
+          "code": {
+            "lang": "ts",
+            "content": "// サンプル：コードがある記事ではここに短いスニペットを載せます\nexport const sample = true;"
+          }
+        },
+        {
+          "headline": "【サンプル】もう1本のWeb開発トレンド",
+          "summary": "要約のサンプルです。",
+          "tips": "Tipsのサンプルです。",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "name": "AIコーディングツール",
+      "items": [
+        {
+          "headline": "【サンプル】AIコーディングツールの新機能の見出し",
+          "summary": "Cursor・Claude Code・Grok・v0・Copilot・Windsurf・Aider などの新機能や活用法が入ります。",
+          "tips": "設定名や使い方など、再現できる形で書きます。",
+          "lang": "en"
+        },
+        {
+          "headline": "【サンプル】ベストプラクティスの見出し",
+          "summary": "要約のサンプルです。",
+          "tips": "Tipsのサンプルです。",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "name": "国内の実践Tips",
+      "items": [
+        {
+          "headline": "【サンプル】国内開発者の実践事例の見出し",
+          "summary": "日本語の投稿から、実務で役立つ事例を選びます。",
+          "tips": "Tipsのサンプルです。",
+          "lang": "ja"
+        }
+      ]
+    }
+  ]
+}

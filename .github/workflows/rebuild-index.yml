@@ -1,0 +1,47 @@
+# data/index.json と posts/*.md を push のたびに再生成する。
+# GitHub Pages は「Deploy from a branch」（main /）のまま配信する。
+# このワークフローは Pages アーティファクトをアップロードせず、deploy-pages も呼ばない。
+# 生成物に差分があるときだけ GITHUB_TOKEN でコミットする。その push は
+# 新しいワークフロー実行を起動しないので、再生成がループしない。
+# 追記コミットがあれば、同じブランチ配信がもう一度公開するだけである。
+name: Rebuild index and posts
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-index-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Rebuild index and posts
+        run: node scripts/build.mjs
+
+      - name: Commit generated files when they change
+        run: |
+          git add -A -- data/index.json posts
+          if git diff --cached --quiet; then
+            echo "data/index.json と posts/*.md は最新です。コミットしません。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: rebuild data/index.json and posts"
+          git push
