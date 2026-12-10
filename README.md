@@ -11,12 +11,15 @@ X（旧Twitter）の英語・日本語の投稿から、**Web開発の最新ト�
 ## 構成
 
 ```
-index.html              ページ本体（JS が data/*.json を読んで描画）
+index.html              最新号（JS が data/index.json と、その号の data/YYYY-MM-DD.json だけを読む）
+archive.html            バックナンバー（月ごと・30件ずつ。data/index.json だけを読む）
 css/tokens.css          色・余白・文字サイズなどのカスタムプロパティ（:root ひとつ）
 css/style.css           スタイル（トークンだけを参照。@layer: reset, base, layout, components, utilities）
-js/app.js               描画（?date=YYYY-MM-DD で号を切り替え。省略で最新号）
+js/app.js               最新号の描画（?date=YYYY-MM-DD。省略で最新号。直近7号をページ内に表示）
+js/archive.js           バックナンバーの描画（?page=N）
+js/list.js              ページ分割・月まとめ（ブラウザと確認用スクリプトで共用）
 data/YYYY-MM-DD.json    各号（毎日追加）
-data/index.json         号一覧（build.mjs が生成）
+data/index.json         号一覧（date / title / top / count だけ。build.mjs が生成）
 data/schema.json        スキーマの説明
 posts/YYYY-MM-DD.md     各号の Markdown（build.mjs が生成）
 scripts/build.mjs       検証と index.json / posts の生成（依存なし・Node 18+）

@@ -8,8 +8,9 @@
  * - 参照はすべて相対パス。解析は使わない。
  */
 
+import { HOME_LIMIT, formatDateJa, formatDateShort, issueNumber } from "./list.js";
+
 const SITE_NAME = "Web開発＆AIコーディング デイリーレポート";
-const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 const LANG_LABEL = { en: "EN", ja: "JA" };
 const LANG_NAME = { en: "英語の投稿", ja: "日本語の投稿" };
 
@@ -41,18 +42,6 @@ function inline(text) {
   return out + esc(s.slice(last));
 }
 
-const weekday = (dateStr) => {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
-};
-function formatDateJa(dateStr) {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return `${y}年${m}月${d}日（${weekday(dateStr)}曜日）`;
-}
-function formatDateShort(dateStr) {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")}（${weekday(dateStr)}）`;
-}
 const pad2 = (n) => String(n).padStart(2, "0");
 const issueHref = (date) => `./?date=${encodeURIComponent(date)}`;
 
@@ -209,8 +198,8 @@ function renderContents(issue, entries) {
     </nav>`;
 }
 
-function renderPager(prev, next) {
-  const label = (i) => `${formatDateShort(i.date)}　第${i.issue}号`;
+function renderPager(issues, prev, next) {
+  const label = (i) => `${formatDateShort(i.date)}　第${issueNumber(issues, i.date)}号`;
   const prevHtml = prev
     ? `<a class="pager__link pager__link--prev" href="${issueHref(prev.date)}" rel="prev"><span class="pager__dir">◀ 前号</span><span class="pager__date">${label(prev)}</span></a>`
     : `<span class="pager__link pager__link--prev pager__link--disabled" aria-disabled="true"><span class="pager__dir">◀ 前号</span><span class="pager__date">（創刊号です）</span></span>`;
@@ -226,17 +215,15 @@ function renderPager(prev, next) {
 
 function renderArchive(issues, currentDate) {
   $("archive-list").innerHTML = issues
+    .slice(0, HOME_LIMIT)
     .map((iss) => {
       const current = iss.date === currentDate;
-      const cats = (iss.sections ?? [])
-        .map((c) => `<span class="archive__cat">${esc(c)}</span>`)
-        .join('<span class="archive__sep" aria-hidden="true">／</span>');
+      const headline = iss.top || iss.title || iss.date;
       return `<li class="archive__item${current ? " archive__item--current" : ""}">
           <a href="${issueHref(iss.date)}"${current ? ' aria-current="page"' : ""}>
-            <span class="archive__no"><span class="archive__no-prefix" aria-hidden="true">No.</span>${esc(pad2(iss.issue))}<span class="visually-hidden">（第${iss.issue}号）</span></span>
             <time class="archive__date" datetime="${esc(iss.date)}">${formatDateShort(iss.date)}</time>
-            <span class="archive__count">${iss.item_count}件${iss.sample ? '<span class="archive__sample">サンプル</span>' : ""}</span>
-            ${cats ? `<span class="archive__cats">${cats}</span>` : ""}
+            <span class="archive__lead"><span class="archive__headline">${esc(headline)}</span></span>
+            <span class="archive__count">${esc(iss.count ?? 0)}件</span>
           </a>
         </li>`;
     })
@@ -250,9 +237,10 @@ function renderIssue(issue, meta, issues) {
   const prev = idx < issues.length - 1 ? issues[idx + 1] : null;
   const count = issue.sections.reduce((n, s) => n + s.items.length, 0);
   const entries = enumerate(issue);
+  const no = issueNumber(issues, issue.date, issue.issue);
 
   $("issue-date").innerHTML = `<time datetime="${esc(issue.date)}">${formatDateJa(issue.date)}</time>`;
-  $("issue-no").textContent = `第${meta.issue}号`;
+  $("issue-no").textContent = `第${no}号`;
   $("issue-count").textContent = `トップ3＋${count}本`;
   document.title = `${SITE_NAME} ${formatDateShort(issue.date)} 第${meta.issue}号`;
 
@@ -275,7 +263,7 @@ function renderIssue(issue, meta, issues) {
     ${renderContents(issue, entries)}
     ${renderColumns(issue, entries)}
     ${notes}
-    ${renderPager(prev, next)}
+    ${renderPager(issues, prev, next)}
   `;
   renderArchive(issues, meta.date);
 }
@@ -295,7 +283,7 @@ async function main() {
       if (found) meta = found;
       else showStatus(`${requested} の号は見つからなかったため、最新号（${issues[0].date}）を表示しています。`, true);
     }
-    const issue = await fetchJson(`data/${meta.file}`);
+    const issue = await fetchJson(`data/${meta.date}.json`);
     renderIssue(issue, meta, issues);
   } catch (e) {
     console.error(e);

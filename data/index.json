@@ -20,18 +20,9 @@
     },
     {
       "date": "2026-12-10",
-      "issue": 1,
-      "file": "2026-12-10.json",
-      "item_count": 16,
-      "top3": [
-        "Next.js 16.5.1、実験的な proxy.go を追加（Goでrewrite/redirect/ヘッダー操作）",
-        "GitHub Copilot Fusion：Terminal-Bench-Science 0.1で1位、VS Codeで他モデルと比較可能",
-        "Chrome「CSS Wrapped 2026」公開：focusgroup・customizable select・text-fit など33デモ"
-      ],
-      "sections": [
-        "Web開発トレンド",
-        "AIコーディングツール"
-      ]
+      "title": "【2026/12/10 Web開発＆AIコーディング デイリーレポート】",
+      "top": "Next.js 16.5.1、実験的な proxy.go を追加（Goでrewrite/redirect/ヘッダー操作）",
+      "count": 16
     }
   ]
 }

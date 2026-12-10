@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * data/YYYY-MM-DD.json を検証し、次を生成する。
- *   - data/index.json     号一覧（日付の新しい順）。サイトの目次・バックナンバーはこれを読む。
+ *   - data/index.json     号一覧（日付の新しい順・軽いメタデータだけ）。
+ *                         各号の本文は data/YYYY-MM-DD.json をその号のときだけ読む。
  *   - posts/YYYY-MM-DD.md 各号の Markdown（data/ に対応する JSON が無い .md は削除）
  *
  * 使い方: node scripts/build.mjs        （依存パッケージなし。Node 18 以上）
@@ -216,18 +217,16 @@ async function main() {
     if (f.endsWith(".md") && DATE_RE.test(f.slice(0, -3)) && !wanted.has(f)) await unlink(path.join(POSTS_DIR, f));
   }
 
+  // 一覧は号の本文を持たない。日付・題・トップ見出し・件数だけにして、号が増えても軽い。
   const index = {
     site_name: SITE_NAME,
     updated: withNo[withNo.length - 1].json.date,
     issues: withNo
       .map((x) => ({
         date: x.json.date,
-        issue: x.issueNo,
-        file: x.file,
-        ...(x.json.sample ? { sample: true } : {}),
-        item_count: x.json.sections.reduce((n, s) => n + s.items.length, 0),
-        top3: x.json.top3.map((t) => t.headline),
-        sections: x.json.sections.map((s) => s.name),
+        title: x.json.title,
+        top: x.json.top3[0]?.headline ?? "",
+        count: x.json.sections.reduce((n, s) => n + s.items.length, 0),
       }))
       .reverse(), // 新しい順
   };

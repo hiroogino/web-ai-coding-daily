@@ -153,6 +153,33 @@
     text-align: end;
   }
 
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding-block: var(--space-3);
+    border-bottom: var(--border-width-hair) solid var(--color-rule);
+  }
+
+  .site-nav a {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label);
+    font-weight: 500;
+    letter-spacing: var(--font-tracking-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-muted);
+  }
+
+  .site-nav a[aria-current="page"] {
+    color: var(--color-ink);
+    border-bottom: var(--border-width-accent) solid var(--color-accent);
+  }
+
+  .site-nav a:hover {
+    color: var(--color-ink);
+  }
+
   .masthead__title {
     font-size: var(--font-size-masthead);
     font-weight: 900;
@@ -718,17 +745,37 @@
 
   .archive__item a {
     display: grid;
-    grid-template-columns: var(--space-9) 1fr auto;
-    gap: var(--space-0) var(--space-4);
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-1) var(--space-4);
     align-items: baseline;
-    padding-block: var(--space-5);
+    padding-block: var(--space-4);
     border-bottom: var(--border-width-hair) solid var(--color-rule);
     text-decoration: none;
     line-height: 1.6;
   }
 
+  .archive__item a:hover .archive__headline,
   .archive__item a:hover .archive__date {
     text-decoration: underline;
+  }
+
+  .archive__lead {
+    min-width: var(--space-0);
+  }
+
+  .archive__headline {
+    display: block;
+    color: var(--color-ink);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .archive__issue-title {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+    font-weight: 400;
   }
 
   .archive__no {
@@ -743,9 +790,10 @@
   }
 
   .archive__date {
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-sm);
     font-weight: 700;
     color: var(--color-ink);
+    white-space: nowrap;
   }
 
   .archive__count {
@@ -786,6 +834,74 @@
     color: var(--color-muted);
   }
 
+  .archive__month {
+    margin-block: var(--space-7) var(--space-3);
+    font-size: var(--font-size-lg);
+    font-weight: 900;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+
+  .archive-month:first-child .archive__month {
+    margin-block-start: var(--space-0);
+  }
+
+  .archive__more {
+    margin-top: var(--space-5);
+    font-weight: 700;
+  }
+
+  .archive__more a {
+    color: var(--color-ink);
+  }
+
+  .pages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block: var(--space-5);
+  }
+
+  .pages__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .pages__link {
+    display: inline-block;
+    padding: var(--space-2) var(--space-3);
+    color: var(--color-ink);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-sm);
+    text-align: center;
+    text-decoration: none;
+    border: var(--border-width-hair) solid var(--color-rule);
+    border-radius: var(--radius-none);
+    box-shadow: var(--shadow-none);
+  }
+
+  a.pages__link:hover {
+    border-color: var(--color-ink);
+  }
+
+  .pages__link[aria-current="page"] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .pages__link--disabled {
+    color: var(--color-muted);
+  }
+
+  .pages__gap {
+    color: var(--color-muted);
+    padding-inline: var(--space-1);
+  }
+
   /* 30rem = --space-bp-narrow */
   @media (max-width: 30rem) {
     .archive__item--current .archive__date::after {
@@ -795,8 +911,28 @@
     }
 
     .archive__item a {
-      grid-template-columns: var(--space-8) 1fr auto;
-      gap: var(--space-0) var(--space-3);
+      grid-template-columns: 1fr auto;
+      gap: var(--space-1) var(--space-3);
+    }
+
+    .archive__date {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .archive__count {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
+
+    .archive__lead {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .archive__date {
+      white-space: normal;
     }
   }
 

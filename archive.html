@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>バックナンバー｜Web開発＆AIコーディング デイリーレポート</title>
+    <meta name="description" content="Web開発＆AIコーディング デイリーレポートのバックナンバーです。月ごとに、新しい号から一覧できます。" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#e99e21" />
+    <meta name="apple-mobile-web-app-title" content="Web&amp;AI 日報" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&amp;family=Noto+Sans+Mono:wght@400;500&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/archive.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へスキップ</a>
+
+    <div class="page">
+      <header class="masthead">
+        <div class="masthead__ears" aria-hidden="true">
+          <span class="masthead__ear label">Web Dev &amp; AI Coding Daily</span>
+          <span class="masthead__ear masthead__ear--end label">X の英語・日本語の投稿から毎朝まとめる</span>
+        </div>
+        <nav class="site-nav" aria-label="サイト">
+          <a href="./">最新号</a>
+          <a href="archive.html" aria-current="page">バックナンバー</a>
+        </nav>
+        <h1 class="masthead__title">
+          <a href="./">Web開発＆AIコーディング デイリーレポート</a>
+        </h1>
+
+        <dl class="dateline">
+          <div class="dateline__cell">
+            <dt class="label">Issues</dt>
+            <dd id="archive-total"></dd>
+          </div>
+          <div class="dateline__cell">
+            <dt class="label">Page</dt>
+            <dd id="archive-page"></dd>
+          </div>
+          <div class="dateline__cell dateline__cell--end">
+            <dt class="label">Latest</dt>
+            <dd id="archive-latest"></dd>
+          </div>
+        </dl>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <div id="status" class="status" role="status" hidden></div>
+
+        <p class="label section-label" aria-hidden="true">Archive</p>
+        <h2 class="archive__title" id="archive-title">バックナンバー</h2>
+        <nav class="pages" id="pages-top" aria-label="ページ" hidden></nav>
+        <div id="archive-root"></div>
+        <nav class="pages" id="pages-bottom" aria-label="ページ" hidden></nav>
+      </main>
+    </div>
+
+    <footer class="colophon">
+      <div class="colophon__inner">
+        <p class="label colophon__label" aria-hidden="true">Web Dev &amp; AI Coding Daily</p>
+        <div class="colophon__grid">
+          <p class="colophon__display" lang="en">Ship it daily<span class="accent-dot">.</span></p>
+          <p class="colophon__text">X（旧Twitter）の投稿から、Web開発のトレンドとAIコーディングツールの実用情報を毎朝まとめています。内容は各引用元の投稿をご確認ください。</p>
+        </div>
+      </div>
+    </footer>
+
+    <noscript>
+      <p class="status">この一覧の表示には JavaScript が必要です。JavaScript を無効にしている場合は <a href="posts/">posts フォルダの Markdown</a> をご覧ください。</p>
+    </noscript>
+  </body>
+</html>
