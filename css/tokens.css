@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Design tokens
+
+   色・余白・文字サイズ・書体・角丸・影・動きは、この :root だけに書く。
+   style.css はここを var() で参照する。将来 Style Dictionary で生成した
+   CSS 変数にこのファイルごと差し替えられるように、名前を固定している。
+
+   値は姉妹サイト CSS・HTML Tips 日報（白地・黒・黄色・スレートブルー）に合わせる。
+   ブレークポイント（30rem / 44rem / 68rem）は @media ではカスタムプロパティを
+   使えないため style.css に同じ数値を書いてある。
+   ========================================================================== */
+
+:root {
+  /* --- color -------------------------------------------------------------- */
+  --color-bg: #ffffff;
+  --color-surface: #f5f6f7;
+  --color-ink: #111111;
+  --color-text: #3f444b;
+  --color-muted: #5f656d;
+  --color-rule: #dcdfe3;
+  --color-rule-strong: #111111;
+  --color-accent: #f5b400;
+  --color-footer-bg: #3b4a5c;
+  --color-footer-text: #ffffff;
+  --color-footer-muted: #c9d1da;
+  --color-footer-rule: #5a6a7d;
+  --color-focus: #1f4e8c;
+  --color-theme: #e99e21;
+
+  /* --- font-family -------------------------------------------------------- */
+  --font-family-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic,
+    "Noto Sans CJK JP", Meiryo, sans-serif;
+  --font-family-mono: "Noto Sans Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    "Noto Sans Mono CJK JP", monospace;
+
+  /* --- font-size ---------------------------------------------------------- */
+  --font-size-label: 0.6875rem;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.375rem;
+  --font-size-xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --font-size-masthead: clamp(2.5rem, 1.2rem + 5.5vw, 5.5rem);
+  --font-size-display: clamp(3rem, 1.5rem + 7vw, 7.5rem);
+  --font-size-code: 0.9em;
+  --font-size-code-block: 0.8125rem;
+  --font-size-lead: calc(var(--font-size-lg) * 1.15);
+  --font-size-print-link: 0.75em;
+
+  /* 字間。余白トークンとは別に、文字の間隔も生値を style.css に置かない */
+  --font-tracking-tight: -0.02em;
+  --font-tracking-snug: -0.01em;
+  --font-tracking-meta: 0.08em;
+  --font-tracking-note: 0.1em;
+  --font-tracking-kicker: 0.12em;
+  --font-tracking-code: 0.15em;
+  --font-tracking-label: 0.18em;
+
+  /* --- space -------------------------------------------------------------- */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  --space-page-max: 80rem;
+  --space-page-pad: clamp(1.25rem, 0.5rem + 3vw, 4rem);
+  --space-column-gap: var(--space-7);
+  --space-lead-max: 48rem;
+  --space-notes-max: 52rem;
+
+  --space-bp-narrow: 30rem;
+  --space-bp-mid: 44rem;
+  --space-bp-wide: 68rem;
+
+  --space-outline: 3px;
+  --space-outline-offset: 3px;
+  --space-skip-shift: -100%;
+  --space-visually-hidden: 1px;
+  --space-visually-hidden-neg: -1px;
+
+  --space-accent-bar-width: 3.5rem;
+  --space-accent-bar-height: 4px;
+  --space-mark: var(--space-2);
+  --space-mark-sm: 0.45rem;
+  --space-mark-md: 0.55rem;
+  --space-target-width: 3px;
+  --space-target-nudge: calc(-1 * var(--space-3));
+
+  --space-code-pad-block: 0.05em;
+  --space-code-pad-inline: 0.3em;
+  --space-underline-offset: 0.25em;
+  --space-nudge: 0.05em;
+  --space-nudge-lg: 0.1em;
+  --space-cap: 0.25em;
+  --space-pager-gap: 0.1rem;
+
+  --space-contents-index: 2.25rem;
+  --space-contents-row: 0.6rem;
+  --space-label-gap: 0.6em;
+  --space-mark-gap: 0.5em;
+  --space-mark-gap-lg: 0.6em;
+  --space-list-indent: 1.15em;
+  --space-bullet-offset: 1.15em;
+  --space-cat-gap: 0.4em;
+
+  --space-button-block: 0.6em;
+  --space-button-inline: 1.2em;
+  --space-button-block-narrow: 0.5em;
+  --space-button-inline-narrow: 0.8em;
+  --space-kicker-gap: 0.8rem;
+
+  /* --- radius ------------------------------------------------------------- */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 999px;
+
+  /* --- shadow（この紙面はフラット。トークンだけ置いて、値は none） -------- */
+  --shadow-none: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+
+  /* --- motion ------------------------------------------------------------- */
+  --motion-duration-instant: 0s;
+  --motion-duration: 200ms;
+  --motion-easing: ease;
+  --motion-scroll: smooth;
+
+  /* --- border width（余白ではないが、style.css に生の px を残さない） ----- */
+  --border-width-none: 0;
+  --border-width-hair: 1px;
+  --border-width-strong: 2px;
+  --border-width-focus: 3px;
+  --border-width-accent: 4px;
+}
