@@ -1,7 +1,13 @@
 {
   "site_name": "Web開発＆AIコーディング デイリーレポート",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "issues": [
+    {
+      "date": "2026-12-13",
+      "title": "【2026/12/13 Web開発＆AIコーディング デイリーレポート】",
+      "top": "GitHub Copilot で GPT-6.3 Astra が一般提供に：Copilotアプリ・CLI・VS Codeで利用可能",
+      "count": 20
+    },
     {
       "date": "2026-12-12",
       "title": "【2026/12/12 Web開発＆AIコーディング デイリーレポート】",
