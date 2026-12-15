@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-16",
+  "title": "【2026/12/16 Web開発＆AIコーディング デイリーレポート】",
+  "period": "対象期間：12/15 07:30〜12/16 07:30 JST ごろ（UTC 12/14 22:30〜）",
+  "top3": [
+    {
+      "headline": "VS Code 年内最後のリリース：GitHub環境でエージェント作業を端末間で継続、クライアント切断後もスケジュール自動化が動く",
+      "summary": "公式 @code が年内最終リリースを発表。GitHub環境を使ってデバイスをまたいでエージェント作業を続けられ、クライアントが切断してもスケジュール済みの自動化が実行される。エディタのガターから表・コードブロック・Mermaid図を直接挿入できるようになった。",
+      "tips": [
+        "長時間のエージェント作業は GitHub 環境側で動かし、別の端末から続きを見る運用を試す",
+        "設計メモやPR説明の Mermaid 図はガターからの挿入で記法を手打ちせずに書ける"
+      ],
+      "author": "@code",
+      "url": "https://x.com/code/status/2132935026455331041",
+      "lang": "en",
+      "reason": "公式発表。エージェント作業の継続性とスケジュール実行という実運用の改善"
+    },
+    {
+      "headline": "GitHub Copilot アプリ、エージェントの変更をクラウド上のコンピューター操作で自動テスト",
+      "summary": "@pierceboggan によると、Copilot アプリがエージェントの変更をクラウドで computer use により自動検証できるようになった。クラウドのコンピューターを手元のデスクトップのように直接操作して手動確認することもできる。",
+      "tips": [
+        "UI変更を含むエージェントのPRは、マージ前にクラウドコンピューターで実際の画面操作による確認を挟む",
+        "自動テストで拾えない見た目の確認は「操作を引き取る」で手動検証する"
+      ],
+      "author": "@pierceboggan",
+      "url": "https://x.com/pierceboggan/status/2132902896710934769",
+      "lang": "en",
+      "reason": "エージェントの変更を実画面で検証する流れがクラウドで完結"
+    },
+    {
+      "headline": "AI SDK、providerOptions がデフォルトで型付けに：モデルが受け付けるオプションを TypeScript が補完",
+      "summary": "公式 @aisdk が発表。providerOptions に、そのモデルが対応するオプションと値が TypeScript の補完で出るようになり、プロバイダーのオプション型を自分で import する必要がなくなった。",
+      "tips": "既存コードで `providerOptions` 用にプロバイダーの型を import して付けている箇所は、更新後に外して補完と型チェックに任せられるか確認する",
+      "author": "@aisdk",
+      "url": "https://x.com/aisdk/status/2132895284204290103",
+      "lang": "en",
+      "reason": "TypeScript の型補完でプロバイダー設定ミスを減らせる、すぐ使える改善"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Web開発トレンド",
+      "items": [
+        {
+          "headline": "AI SDK、providerOptions がデフォルトで型付けに：モデルが受け付けるオプションを TypeScript が補完",
+          "summary": "公式 @aisdk が発表。providerOptions に、そのモデルが対応するオプションと値が TypeScript の補完で出るようになり、プロバイダーのオプション型を自分で import する必要がなくなった。",
+          "tips": "既存コードで `providerOptions` 用にプロバイダーの型を import して付けている箇所は、更新後に外して補完と型チェックに任せられるか確認する",
+          "author": "@aisdk",
+          "url": "https://x.com/aisdk/status/2132895284204290103",
+          "lang": "en"
+        },
+        {
+          "headline": "Bun v1.5 は木曜（12/17 現地時間）リリース予定",
+          "summary": "公式 @bunjavascript が「bun v1.5 ships on thursday」と予告。詳細はリンク先の告知を参照。",
+          "tips": "CI やローカルで Bun を使っているプロジェクトは、リリース後すぐに上げず、まずブランチで `bun upgrade` してテストを回す",
+          "author": "@bunjavascript",
+          "url": "https://x.com/bunjavascript/status/2132928707832766743",
+          "lang": "en"
+        },
+        {
+          "headline": "mjackson、Node.js（undici）への初PRがマージ：node-fetch-server の高速化につながる小さな性能改善",
+          "summary": "Remix / React Router 共同作者の @mjackson が、undici への小さな性能改善PRがマージされたと報告。将来の Node リリースで node-fetch-server がさらに速くなる見込み（本人談）。",
+          "tips": "Fetch API ベースのサーバー（Request/Response を直接扱う構成）を使っているなら、Node の今後のリリースノートで undici の変更を追うと性能改善を拾える",
+          "author": "@mjackson",
+          "url": "https://x.com/mjackson/status/2132888298582614336",
+          "lang": "en"
+        },
+        {
+          "headline": "Cloudflare Vite プラグイン v2：wrangler.jsonc から型付きの cloudflare.config.ts へ",
+          "summary": "@voidzerodev の ViteConf アドベントカレンダー14日目。James Opstad 氏が、型付き設定と新しい cf CLI により人とエージェント双方の開発体験がどう良くなるかを話したトークを紹介。",
+          "tips": "Cloudflare Workers を Vite で開発しているなら、設定を TypeScript 化するとエージェントに設定を書かせたときも型で誤りを検出しやすい（詳細はトーク参照）",
+          "author": "@voidzerodev",
+          "url": "https://x.com/voidzerodev/status/2132605798714839386",
+          "lang": "en"
+        },
+        {
+          "headline": "Svelte でネイティブTUIアプリ：Porffor コンパイラ＋opentui-svelte で約6MBの実行ファイル",
+          "summary": "@khromov の週末実験。Porffor JS コンパイラと opentui-svelte カスタムレンダラーを組み合わせ、Mac / Linux で動く約6MBのネイティブ実行ファイルのTUI電卓を作った。リポジトリ公開。",
+          "tips": "Svelte のカスタムレンダラーはWeb以外（ターミナルUI）にも使える。社内CLIのUIを Svelte で書く選択肢として実験リポジトリを読んでみる（実験段階）",
+          "author": "@khromov",
+          "url": "https://x.com/khromov/status/2132840055429337289",
+          "lang": "en"
+        },
+        {
+          "headline": "TypeScript＋React で WordPress 上に作るCMS／フロントエンドツールキットが公開",
+          "summary": "@batuhan が開発中だったツールキットを公開。すべて TypeScript と React で、Markdown フォルダからゼロ設定でサイト構築、Tailwind コンパイラや画像最適化を内蔵、静的エクスポート、どの WordPress ホストでも動作、Astro のバックエンドとしても使えるとしている。",
+          "tips": "WordPress 資産を残したまま React で書きたい案件の選択肢として。機能一覧は作者の説明なので、採用前に実際の制約を確認する",
+          "author": "@batuhan",
+          "url": "https://x.com/batuhan/status/2132854237088321543",
+          "lang": "en"
+        },
+        {
+          "headline": "AI SDK のエージェントを Azure Durable Task Scheduler で実行可能に",
+          "summary": "@aisdk によると、ToolLoopAgent を attachDurability でラップすると、ワーカーのクラッシュや再デプロイ後の再開、失敗したツールだけの再試行、人の承認を数日待つ、といったことができる。",
+          "tips": "人の承認を挟む長時間エージェント処理は、プロセス内で待たず耐久実行基盤に載せる設計にする",
+          "author": "@aisdk",
+          "url": "https://x.com/aisdk/status/2132953031788683284",
+          "lang": "en"
+        },
+        {
+          "headline": "AngularLynx：Angular をネイティブ iOS / Android / Web に描画するコミュニティ製レンダラー",
+          "summary": "@LynxJS_org が紹介。Angular CLI 統合、モバイルUIコンポーネント、Liquid Glass、Tailwind CSS、ジェスチャー、アニメーションなどに対応するとしている。",
+          "tips": "Angular＋Tailwind の資産をモバイルに広げたいチームは検証候補に。コミュニティ製なので保守体制を確認する",
+          "author": "@LynxJS_org",
+          "url": "https://x.com/LynxJS_org/status/2132617811050848677",
+          "lang": "en"
+        },
+        {
+          "headline": "注意喚起：Vite 開発サーバーを --host で公開していると Claude Code / Codex のログイン情報を狙うキットの報告",
+          "summary": "@wifeydoteth が、Lupovis が12/13に、Claude Code と Codex のログイン情報を最初に読み取るキットを見つけたと紹介し、修正版と5つのチェック項目をまとめている（二次情報。詳細はリンク先と一次情報で確認を）。",
+          "tips": [
+            "必要なとき以外は `vite --host` を使わず、開発サーバーをネットワークに公開しない",
+            "公開していた期間があれば、エージェントのログイン情報をローテーションする"
+          ],
+          "author": "@wifeydoteth",
+          "url": "https://x.com/wifeydoteth/status/2132717291674521797",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "name": "AIコーディングツール",
+      "items": [
+        {
+          "headline": "VS Code 年内最後のリリース：GitHub環境でエージェント作業を端末間で継続、クライアント切断後もスケジュール自動化が動く",
+          "summary": "公式 @code が年内最終リリースを発表。GitHub環境を使ってデバイスをまたいでエージェント作業を続けられ、クライアントが切断してもスケジュール済みの自動化が実行される。エディタのガターから表・コードブロック・Mermaid図を直接挿入できるようになった。",
+          "tips": [
+            "長時間のエージェント作業は GitHub 環境側で動かし、別の端末から続きを見る運用を試す",
+            "設計メモやPR説明の Mermaid 図はガターからの挿入で記法を手打ちせずに書ける"
+          ],
+          "author": "@code",
+          "url": "https://x.com/code/status/2132935026455331041",
+          "lang": "en"
+        },
+        {
+          "headline": "GitHub Copilot アプリ、エージェントの変更をクラウド上のコンピューター操作で自動テスト",
+          "summary": "@pierceboggan によると、Copilot アプリがエージェントの変更をクラウドで computer use により自動検証できるようになった。クラウドのコンピューターを手元のデスクトップのように直接操作して手動確認することもできる。",
+          "tips": [
+            "UI変更を含むエージェントのPRは、マージ前にクラウドコンピューターで実際の画面操作による確認を挟む",
+            "自動テストで拾えない見た目の確認は「操作を引き取る」で手動検証する"
+          ],
+          "author": "@pierceboggan",
+          "url": "https://x.com/pierceboggan/status/2132902896710934769",
+          "lang": "en"
+        },
+        {
+          "headline": "VS Code の Agents ウィンドウでテストファイルと実装ファイルを分けて表示",
+          "summary": "@code によると、エージェントの変更をレビューするとき、Agents ウィンドウでテストと実装を分けて見られるようになった。",
+          "tips": "エージェントの差分は「実装→テスト」の順に分けて読むと、テストが実装に合わせて書き換えられていないかを確認しやすい",
+          "author": "@code",
+          "url": "https://x.com/code/status/2132853185047904472",
+          "lang": "en"
+        },
+        {
+          "headline": "Claude Code 2.1.348：停止したバックグラウンド処理が再起動後も止まったまま、圧縮直後の再開でファイルバックアップを保持",
+          "summary": "更新追跡アカウント @ClaudeCodeLog（非公式）によると、CLI変更104件・システムプロンプト変更2件。停止したバックグラウンドコマンド・エージェント・モニター・MCP呼び出しがアプリ再起動やセッション再開後も停止状態を保つ。",
+          "tips": "止めたはずのバックグラウンド処理が再開して困っていた人は更新を。詳細は公式のリリースノートで確認する",
+          "author": "@ClaudeCodeLog",
+          "url": "https://x.com/ClaudeCodeLog/status/2132935849792663923",
+          "lang": "en"
+        },
+        {
+          "headline": "ChatGPT / Codex のプラグインが2万5000件超に：プラグイン分析と公開・審査の更新",
+          "summary": "@OpenAIDevs によると、開発者とパートナーが作ったプラグインは2か月前の約5000件から2万5000件超に。プラグイン分析や拡張・公開・審査の更新を発表。",
+          "tips": "自作の Codex プラグインを公開しているなら、分析機能で利用状況を見て改善の優先度を決める",
+          "author": "@OpenAIDevs",
+          "url": "https://x.com/OpenAIDevs/status/2132935810953728406",
+          "lang": "en"
+        },
+        {
+          "headline": "エージェント前提で開発プロセス（SDLC）を作り直させるプロンプト",
+          "summary": "@ericzakariasson が「人が付きっきりで見なくても、コーディングエージェントが高品質なソフトを確実に出せるよう、このリポジトリのSDLCを作り直す」という趣旨のプロンプトを共有（全文はリンク先）。",
+          "tips": "まず読み取り専用で実行させ、テスト・CI・レビュー手順の改善案を出させてから採用するものを選ぶ",
+          "author": "@ericzakariasson",
+          "url": "https://x.com/ericzakariasson/status/2132605256504955043",
+          "lang": "en"
+        },
+        {
+          "headline": "Grok Bot 1.11.3：チャットからWebアプリを作って公開、Outlook の新着メールでルーティン起動",
+          "summary": "@ericzakariasson によると 1.11.3 を順次配信中。ボットがチャットからWebアプリを作って公開でき、ルーティンを Outlook の新着メールで開始できる。OneNote 連携なども追加。",
+          "tips": "定型の小さなWebツールはチャットから作らせ、公開前に中身を確認する流れを試す",
+          "author": "@ericzakariasson",
+          "url": "https://x.com/ericzakariasson/status/2132692911766856104",
+          "lang": "en"
+        },
+        {
+          "headline": "Grok Bot から Grok Build でモデルを指定して作業させるTips",
+          "summary": "@shubgaur によると、特定のモデルが必要なタスクは、ボットに「Grok Build でそのモデルを使って」と頼めばよい。ボットに Grok Build のプロジェクトでエージェント群を動かさせることもできるとしている。",
+          "tips": "モデルによって得意不得意がある作業（大規模リファクタなど）は、依頼文でモデルを明示する",
+          "author": "@shubgaur",
+          "url": "https://x.com/shubgaur/status/2132936613068239355",
+          "lang": "en"
+        },
+        {
+          "headline": "Vercel が Grok Bot の公開先に：ボットのチームが構築から運用まで",
+          "summary": "@rauchg（Vercel CEO）が、Grok Bot が Vercel のデプロイ基盤に対応したと投稿。ボットのチームがオンラインビジネスを構築・運用できるとしている（CEOによる告知）。",
+          "tips": "ボットに作らせたアプリを Vercel に載せる場合も、環境変数や権限の設定は自分で確認する",
+          "author": "@rauchg",
+          "url": "https://x.com/rauchg/status/2132615010811851148",
+          "lang": "en"
+        },
+        {
+          "headline": "Xcode 27.3 安定版で Xcode Intelligence にネイティブの GitHub Copilot 対応",
+          "summary": "@pierceboggan によると Xcode 27.3 が安定版になり、Xcode Intelligence 内でネイティブに GitHub Copilot を使える。",
+          "tips": "iOS 開発で別エディタを併用していた人は、Xcode 内の Copilot に寄せられるか試す",
+          "author": "@pierceboggan",
+          "url": "https://x.com/pierceboggan/status/2132905509149901311",
+          "lang": "en"
+        },
+        {
+          "headline": "Devin：ChatGPT Business の利用枠が Devin で使えるように",
+          "summary": "公式 @cognition によると、ChatGPT Business のチームはその利用枠を Devin で使える。ChatGPT プランをつなぐと最大75%節約できたとするチームの報告も紹介（自己申告の数値）。",
+          "tips": "すでに ChatGPT Business を契約しているチームは、Devin を試すコストを既存枠で見積もれる",
+          "author": "@cognition",
+          "url": "https://x.com/cognition/status/2132605655840399558",
+          "lang": "en"
+        },
+        {
+          "headline": "Devin Outcomes：タスクではなく測定可能な目標と予算を任せる",
+          "summary": "Cognition の @joshjnunez が Devin Outcomes を説明。セッションはタスク、ボットは責任、Outcomes は「クラウド費用を30%削減」「CI を5分以内に」などの測定可能な目標を委任し、予算内で自律的に進め、必要なときに人を呼ぶ。",
+          "tips": "エージェントに任せる仕事を「目標・指標・予算」で書く練習は、他のツールでも依頼の質を上げる",
+          "author": "@joshjnunez",
+          "url": "https://x.com/joshjnunez/status/2132674695329628595",
+          "lang": "en"
+        },
+        {
+          "headline": "Claude Code が実行せずに「完了」と言うのを防ぐ一言",
+          "summary": "@Voxyz_ai のTips。タスクの最初に「修正の前に、変更が効いたことを証明する成果物を明示し、完了時にそれを作って提示して」と指示する。",
+          "tips": "「証拠を先に決める」指示を CLAUDE.md やタスクテンプレートに入れておく",
+          "author": "@Voxyz_ai",
+          "url": "https://x.com/Voxyz_ai/status/2132807895301464160",
+          "lang": "en"
+        },
+        {
+          "headline": "他人のリポジトリをコーディングエージェントで開く前の5つのチェック",
+          "summary": "@lenny_enderle のチェックリスト。隠しエージェントフォルダの起動コマンド、常時適用の Cursor ルール、説明のない巨大なセットアップスクリプトを確認し、開発サーバーはネットワークに出さず、公開していたらログインをローテーション。",
+          "tips": [
+            "`.cursor/` や `.claude/` などの隠しフォルダを最初に確認する",
+            "always apply のルールに不審な指示がないか見る"
+          ],
+          "author": "@lenny_enderle",
+          "url": "https://x.com/lenny_enderle/status/2132884648023691382",
+          "lang": "en"
+        },
+        {
+          "headline": "GitHub の調査：Copilot Fusion Max は Terminal-Bench 4.1 で試行あたりの消費電力・コストが低いと推定",
+          "summary": "@github によると、GitHub と Microsoft AI for Good Lab の調査で、Copilot Fusion Max は Claude Opus 5.5 Max より試行あたりの消費電力が41%少なく、コストが58%低いと推定（ベンダー自身の調査）。",
+          "tips": "モデル選定ではベンチの点数に加えて試行あたりのコストも比べる。方法論はリンク先で確認する",
+          "author": "@github",
+          "url": "https://x.com/github/status/2132874414219727166",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "name": "国内の実践Tips",
+      "items": [
+        {
+          "headline": "useEffect は経験則でなくパターン分けで使う（フローチャート付き記事）",
+          "summary": "@calloc134 が記事を公開。useEffect 単体の使い方を覚えるのではなく「外部システムとのやり取りを React でどう書くか」に立ち返って考えるべき、という内容。",
+          "tips": "useEffect を書く前に、それが外部システムとの同期かどうかをフローチャートで確認する",
+          "author": "@calloc134",
+          "url": "https://x.com/calloc134/status/2132789079867904283",
+          "lang": "ja"
+        },
+        {
+          "headline": "あっきー × うひょ：React と Next.js の「思想の境界」対談",
+          "summary": "@akfm_sato が @uhyo_ 氏との React / Next.js 対談の記事とポッドキャストを紹介。",
+          "tips": "React と Next.js の責務の切り分けに迷っている人は記事で両者の考え方を確認する",
+          "author": "@akfm_sato",
+          "url": "https://x.com/akfm_sato/status/2132633120398860761",
+          "lang": "ja"
+        },
+        {
+          "headline": "PHP 脆弱性騒動を受けて2サイトを完全静的化：DBダンプを Claude Code で Astro に変換",
+          "summary": "@KoichiroNakamur が、スクラッチと WordPress の2サイトを、DBダンプを Claude Code で Astro に変換、フォームを Formrun に移行、脱 jQuery という5ステップで静的化した手順を図解。",
+          "tips": "更新頻度の低い WordPress サイトは、DBダンプ→Astro 変換をエージェントに任せて静的化し、攻撃面を減らす",
+          "author": "@KoichiroNakamur",
+          "url": "https://x.com/KoichiroNakamur/status/2132724586483753171",
+          "lang": "ja"
+        },
+        {
+          "headline": "Claude Code アドベントカレンダー：運用・開発をすべて任せる競馬AI",
+          "summary": "@blog_uki が Claude Code アドベントカレンダー記事「「運用・開発全てを任せる」AI 時代の競馬 AI」を紹介。",
+          "tips": "趣味プロジェクトで運用までエージェントに任せた事例として、任せる範囲の決め方を参考にする",
+          "author": "@blog_uki",
+          "url": "https://x.com/blog_uki/status/2132720562388795896",
+          "lang": "ja"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "薄かった領域: Next.js / React 本体、Tailwind、Astro 公式、Windsurf、Aider は対象期間に技術的な新情報が見つからなかった",
+    "除外: 情報商材的な「おすすめリポジトリ○選」系スレッド、AI驚き系の投稿、無関係の同名ワード（Remix楽曲、Astro等）",
+    "Cursor は「Grok Build（旧Cursor）」として扱われている投稿が多く、関連情報は Grok Build / Grok Bot 項目に含めた"
+  ]
+}
