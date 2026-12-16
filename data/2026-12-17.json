@@ -1,0 +1,365 @@
+{
+  "date": "2026-12-17",
+  "title": "【2026/12/17 Web開発＆AIコーディング デイリーレポート】",
+  "period": "対象期間：12/16 07:30〜12/17 07:30 JST ごろ（UTC 12/15 22:30〜）",
+  "top3": [
+    {
+      "headline": "Next.js 12月セキュリティリリース：8件の脆弱性を修正。旧CVE-2025-29927もCISAが「悪用確認済み」に追加",
+      "summary": "Netlifyが、Next.jsが8件のセキュリティ脆弱性のパッチを公開したと告知（うち3件はNetlify上のサイトに影響せず、2件はまれなケースのみ）。Next.jsブログにも12/15付で「December 2026 Security Release」が掲載。同じ12/16、2025年3月修正済みのミドルウェア認可回避 CVE-2025-29927 が米CISAのKEVに追加された。",
+      "tips": [
+        "使っている Next.js のバージョンを確認し、最新パッチへ更新して再デプロイする（ホスティング先の影響範囲の説明もあわせて確認）",
+        "セルフホストの古いアプリは CVE-2025-29927 の修正版（12.3.5／13.5.9／14.2.25／15.2.3 以降）になっているか点検する",
+        "認可をミドルウェアだけに頼らず、ページやServer Action側でも確認する"
+      ],
+      "author": "@Netlify",
+      "url": "https://x.com/Netlify/status/2133312216246223217",
+      "lang": "en",
+      "reason": "利用者が多いNext.jsで、更新が必要なセキュリティ修正が同日に2件重なったため",
+      "related": [
+        {
+          "author": "@rMATLAB_x",
+          "url": "https://x.com/rMATLAB_x/status/2133308307976913342"
+        },
+        {
+          "author": "@cvedotnow",
+          "url": "https://x.com/cvedotnow/status/2133271453126512832"
+        }
+      ],
+      "links": [
+        {
+          "label": "Next.js Blog（Security updates）",
+          "url": "https://nextjs.org/blog"
+        }
+      ]
+    },
+    {
+      "headline": "Vercel「Agent Plugins 1.1」：エージェント間で持ち運べるフックを定義、スキル・MCP設定と一緒に配布",
+      "summary": "Agent Plugins 1.1でポータブルなフックを書けるようになり、スキルやMCP設定とまとめてバンドルして、チェックの実行・コンテキスト追加・手順の自動化ができる。AWS、GitHub、OpenAI、SpaceXAIと共同で作られ、Google DeepMindが新たに参加。",
+      "tips": [
+        "CLAUDE.md などの「お願い」で守られないルール（lint・テスト・禁止操作）は、フックとして書いてプラグインに入れる",
+        "スキル＋MCP設定＋フックを1つにまとめ、複数のエージェントで同じ品質ゲートを使い回す"
+      ],
+      "author": "@vercel",
+      "url": "https://x.com/vercel/status/2133313310997033451",
+      "lang": "en",
+      "reason": "ツールごとにバラバラだったフック・スキル・MCP設定を共通化できる、主要ベンダー共同の標準の更新",
+      "related": [
+        {
+          "author": "@rauchg",
+          "url": "https://x.com/rauchg/status/2133315860152631532"
+        }
+      ]
+    },
+    {
+      "headline": "Grok Build、Windows VMに対応：Cloud Agentsで.NET Frameworkやデスクトップアプリをビルド・テスト",
+      "summary": "Grok BuildのCloud AgentsがWindows VMで動くようになり、.NET Frameworkやデスクトップアプリのコンパイル・テスト・検証ができる。企業向けの更新もあわせて出し、より多くの環境で安全に使えるようにしたという。NetlifyのAgent RunnersでもGrok Buildが選べるようになった。",
+      "tips": [
+        "Linux前提で任せられなかったWindows専用のビルドやテストを、まずCloud Agentに投げてみる",
+        "NetlifyのAgent Runnersでは、実行ごとにエージェントと労力（effort）を切り替えて比べられる"
+      ],
+      "author": "@build",
+      "url": "https://x.com/build/status/2133265886790451230",
+      "lang": "en",
+      "reason": "手薄なテーマのGrok関連で、Windows環境を必要とする開発の自動化に効く公式発表",
+      "related": [
+        {
+          "author": "@Netlify",
+          "url": "https://x.com/Netlify/status/2133287546859950152"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "name": "Web開発トレンド",
+      "items": [
+        {
+          "headline": "Next.js 12月セキュリティリリース：8件の脆弱性を修正。旧CVE-2025-29927もCISAが「悪用確認済み」に追加",
+          "summary": "Netlifyが、Next.jsが8件のセキュリティ脆弱性のパッチを公開したと告知（うち3件はNetlify上のサイトに影響せず、2件はまれなケースのみ）。Next.jsブログにも12/15付で「December 2026 Security Release」が掲載。同じ12/16、2025年3月修正済みのミドルウェア認可回避 CVE-2025-29927 が米CISAのKEVに追加された。",
+          "tips": [
+            "使っている Next.js のバージョンを確認し、最新パッチへ更新して再デプロイする（ホスティング先の影響範囲の説明もあわせて確認）",
+            "セルフホストの古いアプリは CVE-2025-29927 の修正版（12.3.5／13.5.9／14.2.25／15.2.3 以降）になっているか点検する",
+            "認可をミドルウェアだけに頼らず、ページやServer Action側でも確認する"
+          ],
+          "author": "@Netlify",
+          "url": "https://x.com/Netlify/status/2133312216246223217",
+          "lang": "en",
+          "reason": "利用者が多いNext.jsで、更新が必要なセキュリティ修正が同日に2件重なったため",
+          "related": [
+            {
+              "author": "@rMATLAB_x",
+              "url": "https://x.com/rMATLAB_x/status/2133308307976913342"
+            },
+            {
+              "author": "@cvedotnow",
+              "url": "https://x.com/cvedotnow/status/2133271453126512832"
+            }
+          ],
+          "links": [
+            {
+              "label": "Next.js Blog（Security updates）",
+              "url": "https://nextjs.org/blog"
+            }
+          ]
+        },
+        {
+          "headline": "Vercel、Linuxカーネルの性能低下を見つけて修正を上流に送信。ビルド開始が平均2.3秒速く",
+          "summary": "ビルドのトレースで見つけた2秒の停止から、Linuxカーネルの性能低下にたどり着き、パッチを当てて修正を上流に送った。ビルドの初期化が平均2.3秒、P99で14秒速くなったという。",
+          "tips": "CIが遅いときは、アプリのコードだけでなくトレースで「何もしていない時間」を探すと、基盤側の原因が見つかることがある。調査の詳細はRauch氏が共有した記事で読める。",
+          "author": "@vercel",
+          "url": "https://x.com/vercel/status/2133257419845431649",
+          "lang": "en",
+          "related": [
+            {
+              "author": "@rauchg",
+              "url": "https://x.com/rauchg/status/2133314906212745528"
+            }
+          ]
+        },
+        {
+          "headline": "Vite 8.4.4 の inlineChunks でJSリクエスト数を減らす",
+          "summary": "Vite公式が、8.4.4の新機能 inlineChunks を試してJSのリクエスト数を減らすよう案内。",
+          "tips": "小さなチャンクが大量に出るプロジェクトで、導入前後のリクエスト数と初期表示時間を比べてから採用する。",
+          "author": "@vite_js",
+          "url": "https://x.com/vite_js/status/2133187374838374412",
+          "lang": "en"
+        },
+        {
+          "headline": "次のRspackで、CJSライブラリのバンドルを小さくする最適化が既定で有効に",
+          "summary": "ReactのESM版を待たずにバンドルを小さくできることが分かり、次のRspackリリースでCJSライブラリ向けのこの最適化が既定で有効になるという。",
+          "tips": "Rspack（Rsbuild）利用者は次のリリース後にバンドルサイズを比べる。React など CJS 配布の依存が大きいアプリほど効果を確認する価値がある。",
+          "author": "@jiahan_c",
+          "url": "https://x.com/jiahan_c/status/2133085343020982330",
+          "lang": "en"
+        },
+        {
+          "headline": "TanStack Hotkeys 1.0 安定版：132のキーボード配列でテストした型安全なショートカット",
+          "summary": "OSごとの差、国際配列、IME、入力欄やオーバーレイでのEscape処理、keyupの取りこぼし、アクセシビリティまで扱う。スコープ、コード（連続入力）、チートシート、ユーザーによる再割り当て、devtoolsを備え、React・Vue・Svelteなど多数のアダプターがある。",
+          "tips": "日本語IME入力中にショートカットが誤爆する問題を自前で処理しているなら、置き換えを検討する。UIのショートカット一覧（チートシート）も同じ定義から作れる。",
+          "author": "@tan_stack",
+          "url": "https://x.com/tan_stack/status/2133200666776457717",
+          "lang": "en",
+          "related": [
+            {
+              "author": "@tannerlinsley",
+              "url": "https://x.com/tannerlinsley/status/2133316992572776638"
+            }
+          ]
+        },
+        {
+          "headline": "Remix v3.3.0／3.4.0 で7件のCVEを修正（data-tableに重大1件）",
+          "summary": "remix/data-table（重大1件）、remix/node-fetch-server（高1件・中2件）、remix/multipart-parser（高1件、Node以外）、remix/data-schema（中2件）の脆弱性を修正したと公式が公開。",
+          "tips": "Remix 3系のパッケージを使っているなら最新へ更新する。特にdata-tableとmultipart-parserを使う箇所を優先して確認する。",
+          "author": "@remix_run",
+          "url": "https://x.com/remix_run/status/2133254966764847596",
+          "lang": "en"
+        },
+        {
+          "headline": "「TailwindはSEOに悪い」を検証：128万件のGoogle順位と1万2千件のHTMLを調べた調査",
+          "summary": "クラス名による「コードの肥大化」がSEOに悪いという主張を、128万件のGoogle順位データと12,434件の実HTML解析で検証した「2026 Tailwind SEO Study」の紹介。",
+          "tips": "結論はリンク先で確認する。Tailwind採用の是非をSEOで議論するときは、HTMLサイズより表示速度や内容など他の要因と分けて考える材料になる。",
+          "author": "@illyism",
+          "url": "https://x.com/illyism/status/2133059278395281694",
+          "lang": "en"
+        },
+        {
+          "headline": "Mailemon：Svelte 5とVanilla CSSでメールテンプレートを作るOSS",
+          "summary": "Svelte 5と素のCSSでメールテンプレートを作るためのオープンソースのライブラリが公開された。ドキュメントとGitHubがある。",
+          "tips": "Svelteのプロジェクトで、メール用のHTMLを別の仕組みで書いているなら、コンポーネントを共有できるか試してみる。",
+          "author": "@selemondev",
+          "url": "https://x.com/selemondev/status/2133237859964567736",
+          "lang": "en"
+        },
+        {
+          "headline": "Cloudflare Workers：固定キーなしでAWS・Google Cloud・Anthropic・OpenAIに認証",
+          "summary": "Workersから各クラウドやAI APIへ、固定のキーを置かず、OIDCのJWTや短命トークンをコード・ログ・依存関係にさらさずに認証できる。",
+          "tips": "WorkersのシークレットにAPIキーをそのまま入れているなら、この方式への移行で漏えい時の被害を小さくできるか確認する。",
+          "author": "@Cloudflare",
+          "url": "https://x.com/Cloudflare/status/2133209320821018806",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "name": "AIコーディングツール",
+      "items": [
+        {
+          "headline": "Vercel「Agent Plugins 1.1」：エージェント間で持ち運べるフックを定義、スキル・MCP設定と一緒に配布",
+          "summary": "Agent Plugins 1.1でポータブルなフックを書けるようになり、スキルやMCP設定とまとめてバンドルして、チェックの実行・コンテキスト追加・手順の自動化ができる。AWS、GitHub、OpenAI、SpaceXAIと共同で作られ、Google DeepMindが新たに参加。",
+          "tips": [
+            "CLAUDE.md などの「お願い」で守られないルール（lint・テスト・禁止操作）は、フックとして書いてプラグインに入れる",
+            "スキル＋MCP設定＋フックを1つにまとめ、複数のエージェントで同じ品質ゲートを使い回す"
+          ],
+          "author": "@vercel",
+          "url": "https://x.com/vercel/status/2133313310997033451",
+          "lang": "en",
+          "reason": "ツールごとにバラバラだったフック・スキル・MCP設定を共通化できる、主要ベンダー共同の標準の更新",
+          "related": [
+            {
+              "author": "@rauchg",
+              "url": "https://x.com/rauchg/status/2133315860152631532"
+            }
+          ]
+        },
+        {
+          "headline": "Grok Build、Windows VMに対応：Cloud Agentsで.NET Frameworkやデスクトップアプリをビルド・テスト",
+          "summary": "Grok BuildのCloud AgentsがWindows VMで動くようになり、.NET Frameworkやデスクトップアプリのコンパイル・テスト・検証ができる。企業向けの更新もあわせて出し、より多くの環境で安全に使えるようにしたという。NetlifyのAgent RunnersでもGrok Buildが選べるようになった。",
+          "tips": [
+            "Linux前提で任せられなかったWindows専用のビルドやテストを、まずCloud Agentに投げてみる",
+            "NetlifyのAgent Runnersでは、実行ごとにエージェントと労力（effort）を切り替えて比べられる"
+          ],
+          "author": "@build",
+          "url": "https://x.com/build/status/2133265886790451230",
+          "lang": "en",
+          "reason": "手薄なテーマのGrok関連で、Windows環境を必要とする開発の自動化に効く公式発表",
+          "related": [
+            {
+              "author": "@Netlify",
+              "url": "https://x.com/Netlify/status/2133287546859950152"
+            }
+          ]
+        },
+        {
+          "headline": "Codexデスクトップアプリ、「Approve for me」が既定の承認設定に",
+          "summary": "Codexデスクトップアプリで「Approve for me」が既定になった。自分や管理者がすでに承認設定を選んでいる場合は変わらない。ChatGPTでサインインしている場合、自動レビューは利用枠に数えられない。",
+          "tips": "新しく入れた環境では既定が変わるため、チームで承認ポリシーを決めているなら設定画面で確認しておく。",
+          "author": "@OpenAIDevs",
+          "url": "https://x.com/OpenAIDevs/status/2133268232807358505",
+          "lang": "en"
+        },
+        {
+          "headline": "Claude Code：SSHセッションがGA、MCPイベントとボイス会話がベータ（まとめ投稿）",
+          "summary": "Claude DesktopのCodeタブから自分のリモートマシンでClaude Codeを直接動かせるSSHセッションが一般提供に。MCPサーバーのイベントにセッションが反応できる「MCP events」と、Web・デスクトップでのボイス会話がベータになったという。",
+          "tips": [
+            "tmuxで遠隔のClaude Codeを保っていた人は、DesktopのSSHセッションへの移行を試す",
+            "長いジョブはMCPイベントで終わったら反応させ、ターミナルを見張る手間を減らす",
+            "※公式発表ではなく利用者のまとめ。詳細は公式の更新情報で確認する"
+          ],
+          "author": "@yeemio",
+          "url": "https://x.com/yeemio/status/2133107435879710972",
+          "lang": "en",
+          "related": [
+            {
+              "author": "@StatsWire",
+              "url": "https://x.com/StatsWire/status/2133019281277243503"
+            }
+          ]
+        },
+        {
+          "headline": "GitHub Copilotアプリで対話型の「MCP Apps」がパブリックプレビュー",
+          "summary": "会話の中やサイドパネルで、MCP Appsのグラフ、ダッシュボード、フォームを操作できるようになった。",
+          "tips": "社内ツールをMCPで出しているなら、テキストの返答だけでなくフォームやグラフで見せる形を試せる。",
+          "author": "@GHchangelog",
+          "url": "https://x.com/GHchangelog/status/2133249576685453768",
+          "lang": "en"
+        },
+        {
+          "headline": "GitHub：AIスキャンを既定ブランチで毎週自動実行できるように",
+          "summary": "リポジトリ設定またはREST APIで毎週のAIスキャンを有効にできる。手動スキャンはスケジュールに影響せず、実行が重なった場合は週次の実行がスキップされる。",
+          "tips": "AIで書くコードが増えたリポジトリほど、週次スキャンを入れて見落としを定期的に拾う。",
+          "author": "@GHchangelog",
+          "url": "https://x.com/GHchangelog/status/2133174081746849839",
+          "lang": "en"
+        },
+        {
+          "headline": "Gemini in Chrome がエージェントスキル（SKILL.md）に対応",
+          "summary": "手順の多い作業をSKILL.mdと参考ファイルにまとめ、繰り返す作業を1ステップにできる。Chrome 157で段階的に展開。他ツール用に書いたSKILL.mdは chrome://skills から読み込める。",
+          "tips": "すでにClaude Codeなどで書いているSKILL.mdを chrome://skills に読み込み、ブラウザ上の定型作業（仕様とUIのチェックなど）に流用する。",
+          "author": "@ChromiumDev",
+          "url": "https://x.com/ChromiumDev/status/2133260469062238333",
+          "lang": "en"
+        },
+        {
+          "headline": "Zed v1.33：npmのダウンロード・実行前に確認するプロンプト（実験的・オプトイン）",
+          "summary": "Zedが何をダウンロード・実行するかをもっと制御したいという要望に応え、まずnpm向けに実験的なオプトインの確認プロンプトを追加。言語サーバーのバイナリなど他のダウンロードはまだ対象外。",
+          "tips": "サプライチェーン攻撃が気になるなら有効にしておく。言語サーバーなどは対象外である点に注意。",
+          "author": "@zeddotdev",
+          "url": "https://x.com/zeddotdev/status/2133261164888957020",
+          "lang": "en"
+        },
+        {
+          "headline": "Cline、Replitに合流",
+          "summary": "オープンソースのコーディングエージェントClineがReplitに加わると発表した。",
+          "tips": "Clineを業務で使っているなら、今後の提供形態やライセンスの告知を追っておく。",
+          "author": "@cline",
+          "url": "https://x.com/cline/status/2133233184523551197",
+          "lang": "en"
+        },
+        {
+          "headline": "エージェントが書いたテストを「ミューテーションテスト」で評価するプロンプト",
+          "summary": "わざとバグを入れてテストが検出できるかを見るミューテーションテストで、エージェントが作った単体テストが本当に境界条件を捉えているかを評価するプロンプトを公開。",
+          "tips": "テストの件数やカバレッジだけで安心せず、検出率（kill率）で見る。プロンプトは投稿本文に全文がある。",
+          "author": "@GeorgeMayer",
+          "url": "https://x.com/GeorgeMayer/status/2133052318127927317",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "name": "国内の実践Tips",
+      "items": [
+        {
+          "headline": "参考サイトのURLから DESIGN.md と Claude Code 用Skillを生成する「designlang」実機検証",
+          "summary": "npx designlang <URL> --system-chrome --emit-agent-rules で、色・フォント・余白などを数値化したDESIGN.md、Claude Code用Skill、Tailwind v4・shadcn/ui向けの設定などが約15秒で出たという検証。",
+          "tips": [
+            "--system-chrome を付けると手元のChromeを使い、約150MBの追加ダウンロードを避けられる",
+            "ダークなサイトでは背景色が白と誤判定されることがあるので、DESIGN.mdの背景・文字色を目で確認してから渡す"
+          ],
+          "author": "@naka_1717",
+          "url": "https://x.com/naka_1717/status/2133041933262242218",
+          "lang": "ja"
+        },
+        {
+          "headline": "Claude Code：サブエージェントとAgent teamsの使い分け",
+          "summary": "サブエージェントは結果をまとめ役に返し、トークンは少なめ。Agent teamsは担当同士が直接やり取りし、共有タスク一覧で調整するがトークンは多め、実験的で初期設定はオフ。迷ったらまずサブエージェント、という整理。",
+          "tips": "調べものは「サブエージェントで調べて」と頼んで結果だけ受け取る。話し合いが必要な作業だけAgent teamsを検討する。",
+          "author": "@ClaudeCode_aca",
+          "url": "https://x.com/ClaudeCode_aca/status/2133109883016806411",
+          "lang": "ja"
+        },
+        {
+          "headline": "Codexの子エージェントの同時実行数は config.toml で変えられる",
+          "summary": "OpenAIのTibo氏が紹介した方法として、~/.codex/config.toml の [agents] に max_concurrent_threads_per_session を書いて上限を上げる手順を解説。上限の設定であり毎回その数を起動するわけではなく、利用枠を大きく消費する点に注意。",
+          "tips": "上限を上げる前に、並列数を増やしたときの品質・時間・トークン消費を小さく比べてから決める。",
+          "code": {
+            "lang": "toml",
+            "content": "[agents]\nmax_concurrent_threads_per_session = 128"
+          },
+          "author": "@kouzou_no_hito",
+          "url": "https://x.com/kouzou_no_hito/status/2133163443503145161",
+          "lang": "ja"
+        },
+        {
+          "headline": "Claude Codeを安全に使う型：CLAUDE.mdは「お願い」、必須ルールはhooks・denyで",
+          "summary": "CLAUDE.mdは守られる保証のない「お願い」止まりなので、必ず守らせたいルールはhooksやdenyで強制する。まず制限し、観測し、段階的に緩める、という運用の型をまとめたスライドの紹介。",
+          "tips": "CLAUDE.mdは短く保ち、破られると困るもの（危険なコマンドなど）は permissions の deny やフックに移す。",
+          "author": "@SkillupAi",
+          "url": "https://x.com/SkillupAi/status/2133155183308013588",
+          "lang": "ja"
+        },
+        {
+          "headline": "スキルやコマンドを一度書いて各エージェント形式へ変換する wshobson/agents",
+          "summary": "Claude Code、Cursor、Codex CLI、GitHub Copilot、OpenCodeなどでばらばらのスキル・スラッシュコマンド定義を、Markdownで一度書くだけで各ツールの形式に変換し、evalや検証まで通す仕組みの紹介。",
+          "tips": "複数のエージェントを使い分けているなら、自作スキルを1か所で管理して二重メンテを減らす。",
+          "author": "@td_hh",
+          "url": "https://x.com/td_hh/status/2133183142571954417",
+          "lang": "ja"
+        },
+        {
+          "headline": "サイバーエージェント、AI手当1年でCopilotのコード補完が約75％減",
+          "summary": "エンジニア約1200人に月200ドルのAI手当を始めて1年後、Copilotのコード補完は約75％減り、Claude CodeやCodexのライセンス数と利用トークン数は増えたという公表内容を紹介。補完が減っても契約席数が同じならライセンス料は浮かない、という指摘。",
+          "tips": "AIツールを乗り換えるときは、既存ツールと二重に払う期間も予算に入れ、使われていない席を定期的に見直す。",
+          "author": "@connect24h",
+          "url": "https://x.com/connect24h/status/2132978369390416323",
+          "lang": "ja"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "除外: 情報商材的な「必ず導入」系の投稿、ツールと関係の薄い投資・楽曲（Remix等の同名語）投稿",
+    "続報のみ: AI Hulud（12/14号で掲載済み）は TechCrunch などが報道したが重複のため本編から外した",
+    "薄かった領域: Cursor・Windsurf・Aider・TypeScript・Astroの公式発信はこの期間ほぼなし",
+    "Claude Codeの更新は利用者のまとめ投稿に基づく（公式投稿は見つからず）"
+  ]
+}
