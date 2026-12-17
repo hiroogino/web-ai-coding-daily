@@ -97,3 +97,52 @@ export function pageItems(current, pages) {
 export function archiveHref(page) {
   return page <= 1 ? "archive.html" : `archive.html?page=${page}`;
 }
+
+const clock = (h, min) => `${h}:${String(min).padStart(2, "0")}`;
+
+/**
+ * 号の period 文字列から「対象：12月16日7:30〜17日7:30（日本時間）」を作る。
+ * JST より前だけを見る（UTC 併記は使わない）。読めないときは date の前日7:30〜当日7:30。
+ */
+export function formatPeriodLabel(period, date) {
+  const range = parsePeriodRange(period) ?? rangeFromIssueDate(date);
+  if (!range) return "";
+  const start = `${range.sm}月${range.sd}日${clock(range.sh, range.smin)}`;
+  const end =
+    range.sm === range.em
+      ? `${range.ed}日${clock(range.eh, range.emin)}`
+      : `${range.em}月${range.ed}日${clock(range.eh, range.emin)}`;
+  return `対象：${start}〜${end}（日本時間）`;
+}
+
+function parsePeriodRange(period) {
+  if (typeof period !== "string" || period.trim() === "") return null;
+  const source = period.split(/UTC|JST/i)[0];
+  const m = source.match(
+    /(\d{1,2})\s*\/\s*(\d{1,2})\s+(\d{1,2})\s*:\s*(\d{2})\s*[〜～~\-－–—]+\s*(\d{1,2})\s*\/\s*(\d{1,2})\s+(\d{1,2})\s*:\s*(\d{2})/
+  );
+  if (!m) return null;
+  const [sm, sd, sh, smin, em, ed, eh, emin] = m.slice(1).map(Number);
+  if (sm < 1 || sm > 12 || em < 1 || em > 12) return null;
+  if (sd < 1 || sd > 31 || ed < 1 || ed > 31) return null;
+  if (sh > 23 || eh > 23 || smin > 59 || emin > 59) return null;
+  return { sm, sd, sh, smin, em, ed, eh, emin };
+}
+
+function rangeFromIssueDate(date) {
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const [y, m, d] = date.split("-").map(Number);
+  const start = new Date(Date.UTC(y, m - 1, d));
+  if (Number.isNaN(start.getTime()) || start.toISOString().slice(0, 10) !== date) return null;
+  start.setUTCDate(start.getUTCDate() - 1);
+  return {
+    sm: start.getUTCMonth() + 1,
+    sd: start.getUTCDate(),
+    sh: 7,
+    smin: 30,
+    em: m,
+    ed: d,
+    eh: 7,
+    emin: 30,
+  };
+}

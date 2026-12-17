@@ -29,10 +29,7 @@
 
     <div class="page">
       <header class="masthead">
-        <div class="masthead__ears" aria-hidden="true">
-          <span class="masthead__ear label">Web Dev &amp; AI Coding Daily</span>
-          <span class="masthead__ear masthead__ear--end label">X の英語・日本語の投稿から毎朝まとめる</span>
-        </div>
+        <p class="masthead__ears">X の英語・日本語の投稿から毎朝まとめる</p>
         <nav class="site-nav" aria-label="サイト">
           <a href="./">最新号</a>
           <a href="archive.html" aria-current="page">バックナンバー</a>
@@ -43,15 +40,15 @@
 
         <dl class="dateline">
           <div class="dateline__cell">
-            <dt class="label">Issues</dt>
+            <dt class="visually-hidden">号数</dt>
             <dd id="archive-total"></dd>
           </div>
           <div class="dateline__cell">
-            <dt class="label">Page</dt>
+            <dt class="visually-hidden">ページ</dt>
             <dd id="archive-page"></dd>
           </div>
           <div class="dateline__cell dateline__cell--end">
-            <dt class="label">Latest</dt>
+            <dt class="visually-hidden">最新号</dt>
             <dd id="archive-latest"></dd>
           </div>
         </dl>
@@ -60,7 +57,6 @@
       <main id="main" tabindex="-1">
         <div id="status" class="status" role="status" hidden></div>
 
-        <p class="label section-label" aria-hidden="true">Archive</p>
         <h2 class="archive__title" id="archive-title">バックナンバー</h2>
         <nav class="pages" id="pages-top" aria-label="ページ" hidden></nav>
         <div id="archive-root"></div>
@@ -70,11 +66,7 @@
 
     <footer class="colophon">
       <div class="colophon__inner">
-        <p class="label colophon__label" aria-hidden="true">Web Dev &amp; AI Coding Daily</p>
-        <div class="colophon__grid">
-          <p class="colophon__display" lang="en">Ship it daily<span class="accent-dot">.</span></p>
-          <p class="colophon__text">X（旧Twitter）の投稿から、Web開発のトレンドとAIコーディングツールの実用情報を毎朝まとめています。内容は各引用元の投稿をご確認ください。</p>
-        </div>
+        <p class="colophon__text">X（旧Twitter）の投稿から、Web開発のトレンドとAIコーディングツールの実用情報を毎朝まとめています。内容は各引用元の投稿をご確認ください。</p>
       </div>
     </footer>
 

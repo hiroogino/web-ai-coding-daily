@@ -8,11 +8,11 @@
  * - 参照はすべて相対パス。解析は使わない。
  */
 
-import { HOME_LIMIT, formatDateJa, formatDateShort, issueNumber } from "./list.js";
+import { HOME_LIMIT, formatDateJa, formatDateShort, formatPeriodLabel, issueNumber } from "./list.js";
 
 const SITE_NAME = "Web開発＆AIコーディング デイリーレポート";
-const LANG_LABEL = { en: "EN", ja: "JA" };
-const LANG_NAME = { en: "英語の投稿", ja: "日本語の投稿" };
+const LANG_LABEL = { en: "英語", ja: "日本語" };
+const CONTENTS_WIDE = "(min-width: 44rem)";
 
 const $ = (id) => document.getElementById(id);
 
@@ -89,7 +89,7 @@ function sourceHtml(item) {
         .join("")}</span>`
     : "";
   return `<p class="tip__links">
-      <a class="tip__source" href="${esc(item.url)}" rel="noopener noreferrer" target="_blank">${esc(item.author)}<span class="visually-hidden">の投稿（${LANG_NAME[item.lang] ?? "X"}・新しいタブで開く）</span></a>
+      <a class="tip__source" href="${esc(item.url)}" rel="noopener noreferrer" target="_blank">${esc(item.author)}<span class="visually-hidden">の投稿（${LANG_LABEL[item.lang] ? `${LANG_LABEL[item.lang]}・` : ""}新しいタブで開く）</span></a>
       <span class="tip__url" translate="no">${esc(shown)}</span>
       ${related}
       ${extra}
@@ -97,49 +97,51 @@ function sourceHtml(item) {
 }
 
 function langBadge(item) {
-  return item.lang && LANG_LABEL[item.lang]
-    ? `<span class="badge" lang="en"><span aria-hidden="true">${LANG_LABEL[item.lang]}</span><span class="visually-hidden">${LANG_NAME[item.lang]}</span></span>`
-    : "";
+  return item.lang && LANG_LABEL[item.lang] ? `<span class="badge">${esc(LANG_LABEL[item.lang])}</span>` : "";
 }
 
-/** トップ3 → 各セクションの順に通し番号を振る。本文の構成（トップ3とセクション）はそのまま */
-function enumerate(issue) {
+/**
+ * 本文は各セクションに1回だけ。トップ3は URL（無ければ見出し）で同じ記事へ紐づける。
+ * 通し番号はセクション側の件数。トップ3の再掲では番号を増やさない。
+ */
+function indexIssue(issue) {
   const entries = [];
-  issue.top3.forEach((it, i) => {
-    entries.push({ it, id: `top-${i + 1}`, group: "top", rank: 0 });
-  });
-  const topUrls = new Map(issue.top3.filter((t) => t.url).map((t, i) => [t.url, i + 1]));
+  const byUrl = new Map();
+  const byHeadline = new Map();
   issue.sections.forEach((sec, si) => {
     sec.items.forEach((it, ii) => {
-      entries.push({
+      const entry = {
         it,
         id: `item-${si + 1}-${ii + 1}`,
-        group: si,
-        rank: (it.url && topUrls.get(it.url)) || 0,
-      });
+        si,
+        no: pad2(entries.length + 1),
+        featured: false,
+      };
+      entries.push(entry);
+      if (it.url && !byUrl.has(it.url)) byUrl.set(it.url, entry);
+      if (it.headline && !byHeadline.has(it.headline)) byHeadline.set(it.headline, entry);
     });
   });
-  entries.forEach((e, i) => {
-    e.no = pad2(i + 1);
+  const featured = (issue.top3 ?? []).map((it, i) => {
+    const match = (it.url && byUrl.get(it.url)) || byHeadline.get(it.headline) || null;
+    if (match) match.featured = true;
+    return { it, rank: i + 1, match };
   });
-  return entries;
+  return { entries, featured };
 }
 
 function renderItem(entry) {
-  const { it: item, id, no, rank } = entry;
+  const { it: item, id, no, featured } = entry;
   const code = item.code
     ? `<figure class="code">
          <figcaption class="code__lang">${esc(item.code.lang ?? "code")}</figcaption>
          <pre class="code__pre" tabindex="0"><code>${esc(item.code.content.replace(/\n$/, ""))}</code></pre>
        </figure>`
     : "";
-  const badges = [
-    rank ? `<span class="badge badge--top"><span class="visually-hidden">トップ3の</span>TOP${rank}</span>` : "",
-    langBadge(item),
-  ].join("");
+  const badges = [featured ? `<span class="badge badge--featured">注目</span>` : "", langBadge(item)].join("");
+  const kickerNo = no ? `<span class="tip__no">${esc(no)}</span>` : "";
   return `<article class="tip" id="${id}" aria-labelledby="${id}-title">
-      <h3 class="tip__title" id="${id}-title"><span class="tip__kicker"><span class="tip__no"><span class="tip__no-prefix" aria-hidden="true">T/</span>${esc(no)}</span>${badges}</span><span class="tip__title-text">${inline(item.headline)}</span></h3>
-      ${item.reason ? `<p class="tip__reason"><span class="tip__reason-label label">選定理由</span>${inline(item.reason)}</p>` : ""}
+      <h3 class="tip__title" id="${id}-title"><span class="tip__kicker">${kickerNo}${badges}</span><span class="tip__title-text">${inline(item.headline)}</span></h3>
       <p class="tip__summary">${inline(item.summary)}</p>
       ${tipsHtml(item.tips)}
       ${code}
@@ -147,55 +149,88 @@ function renderItem(entry) {
     </article>`;
 }
 
-function renderColumns(issue, entries) {
-  const top = entries.filter((e) => e.group === "top");
-  const sections = issue.sections.map((sec, si) => ({
-    sec,
-    si,
-    items: entries.filter((e) => e.group === si),
-  }));
-  return `<div class="columns">
-      <section class="category" aria-labelledby="top3-title">
-        <h2 class="category__title" id="top3-title"><span class="label category__label" aria-hidden="true">Top</span><span class="category__name">今日のトップ3</span></h2>
-        ${top.map(renderItem).join("\n")}
-      </section>
-      ${sections
-        .map(
-          ({ sec, si, items }) => `<section class="category" aria-labelledby="sec-${si}">
-        <h2 class="category__title" id="sec-${si}"><span class="label category__label" aria-hidden="true">${esc(pad2(si + 1))}</span><span class="category__name">${esc(sec.name).replaceAll("・", "・<wbr />")}</span></h2>
+function spotlightHeading(count) {
+  return `今日の注目${count}本`;
+}
+
+function renderSpotlight(featured) {
+  const heading = spotlightHeading(featured.length);
+  const links = featured
+    .map(({ it, rank, match }) => {
+      const href = match ? `#${match.id}` : `#spotlight-${rank}`;
+      return `<li><a href="${href}"><span class="spotlight__rank">${rank}</span><span class="spotlight__headline">${inline(it.headline)}</span></a></li>`;
+    })
+    .join("");
+  const unmatched = featured
+    .filter((f) => !f.match)
+    .map((f) => renderItem({ it: f.it, id: `spotlight-${f.rank}`, no: "", featured: true }))
+    .join("\n");
+  return `<section class="category spotlight" aria-labelledby="spotlight-title">
+      <h2 class="category__title" id="spotlight-title">${esc(heading)}</h2>
+      <ol class="spotlight__list">${links}</ol>
+      ${unmatched}
+    </section>`;
+}
+
+function renderBody(issue, entries) {
+  const sections = issue.sections
+    .map((sec, si) => {
+      const items = entries.filter((e) => e.si === si);
+      return `<section class="category" aria-labelledby="sec-${si}">
+        <h2 class="category__title" id="sec-${si}">${esc(sec.name)}</h2>
         ${items.map(renderItem).join("\n")}
-      </section>`
-        )
-        .join("\n")}
+      </section>`;
+    })
+    .join("\n");
+  return `<div class="issue-body">
+      ${sections}
     </div>`;
 }
 
-function renderContents(issue, entries) {
-  const groups = [
-    { id: "top3-title", name: "今日のトップ3", items: entries.filter((e) => e.group === "top") },
-    ...issue.sections.map((s, si) => ({
-      id: `sec-${si}`,
-      name: s.name,
-      items: entries.filter((e) => e.group === si),
-    })),
+function renderContents(issue, entries, featured) {
+  const wide = window.matchMedia(CONTENTS_WIDE).matches;
+  const cats = [
+    { id: "spotlight-title", name: spotlightHeading(featured.length) },
+    ...issue.sections.map((s, si) => ({ id: `sec-${si}`, name: s.name })),
   ];
-  return `<nav class="contents" aria-labelledby="contents-title">
-      <p class="label section-label" aria-hidden="true">Contents</p>
-      <h2 class="contents__title" id="contents-title">本日の目次</h2>
-      <div class="contents__groups">
-        ${groups
+  const catList = cats
+    .map((c) => `<li><a href="#${c.id}">${esc(c.name)}</a></li>`)
+    .join("");
+  const groups = [
+    `<div class="contents__group"><a class="contents__name" href="#spotlight-title">${esc(spotlightHeading(featured.length))}</a></div>`,
+    ...issue.sections.map((sec, si) => {
+      const items = entries.filter((e) => e.si === si);
+      return `<div class="contents__group"><a class="contents__name" href="#sec-${si}">${esc(sec.name)}</a>
+        <ol class="contents__list">${items
           .map(
-            (g) => `<div class="contents__group"><a class="contents__name" href="#${g.id}">${esc(g.name)}</a>
-              <ol class="contents__list">${g.items
-                .map(
-                  (e) =>
-                    `<li><a href="#${e.id}"><span class="contents__no">${esc(e.no)}</span><span class="contents__text">${inline(e.it.headline)}</span></a></li>`
-                )
-                .join("")}</ol></div>`
+            (e) =>
+              `<li><a href="#${e.id}"><span class="contents__no">${esc(e.no)}</span><span class="contents__text">${inline(e.it.headline)}</span></a></li>`
           )
-          .join("")}
-      </div>
+          .join("")}</ol></div>`;
+    }),
+  ].join("");
+  return `<nav class="contents${wide ? " contents--wide" : ""}" aria-labelledby="contents-title">
+      <h2 class="contents__title" id="contents-title">本日の目次</h2>
+      <ol class="contents__cats">${catList}</ol>
+      <details class="contents__fold"${wide ? " open" : ""}>
+        <summary>記事ごとの見出し</summary>
+        <div class="contents__groups">${groups}</div>
+      </details>
     </nav>`;
+}
+
+function bindContentsLayout() {
+  const nav = document.querySelector("#issue .contents");
+  const fold = nav?.querySelector(".contents__fold");
+  if (!nav || !fold || nav.dataset.bound === "1") return;
+  nav.dataset.bound = "1";
+  const mq = window.matchMedia(CONTENTS_WIDE);
+  const apply = () => {
+    const wide = mq.matches;
+    nav.classList.toggle("contents--wide", wide);
+    fold.open = wide;
+  };
+  mq.addEventListener("change", apply);
 }
 
 function renderPager(issues, prev, next) {
@@ -236,35 +271,25 @@ function renderIssue(issue, meta, issues) {
   const next = idx > 0 ? issues[idx - 1] : null;
   const prev = idx < issues.length - 1 ? issues[idx + 1] : null;
   const count = issue.sections.reduce((n, s) => n + s.items.length, 0);
-  const entries = enumerate(issue);
+  const { entries, featured } = indexIssue(issue);
   const no = issueNumber(issues, issue.date, issue.issue);
+  const periodLabel = formatPeriodLabel(issue.period, issue.date);
 
   $("issue-date").innerHTML = `<time datetime="${esc(issue.date)}">${formatDateJa(issue.date)}</time>`;
   $("issue-no").textContent = `第${no}号`;
-  $("issue-count").textContent = `トップ3＋${count}本`;
-  document.title = `${SITE_NAME} ${formatDateShort(issue.date)} 第${meta.issue}号`;
-
-  const notes = issue.notes?.length
-    ? `<section class="notes category" aria-labelledby="notes-title">
-        <h2 class="category__title" id="notes-title"><span class="label category__label" aria-hidden="true">Note</span><span class="category__name">収集メモ</span></h2>
-        <ul class="notes__list">${issue.notes.map((n) => `<li>${inline(n)}</li>`).join("")}</ul>
-      </section>`
-    : "";
-
-  const metaLine =
-    issue.title || issue.period
-      ? `<p class="issue-meta">${esc(issue.title ?? "")}${issue.period ? `<span class="issue-period">${esc(issue.period)}</span>` : ""}</p>`
-      : "";
+  $("issue-count").textContent = `${count}件（うちトップ${featured.length}）`;
+  document.title = `${SITE_NAME} ${formatDateShort(issue.date)} 第${no}号`;
 
   $("issue").innerHTML = `
     ${issue.sample ? `<p class="sample-banner" role="note"><strong>サンプル</strong>この号は表示確認用の見本です。実際のX投稿ではありません。</p>` : ""}
-    ${metaLine}
+    ${periodLabel ? `<p class="issue-meta">${esc(periodLabel)}</p>` : ""}
     ${issue.intro ? `<p class="lead">${inline(issue.intro)}</p>` : ""}
-    ${renderContents(issue, entries)}
-    ${renderColumns(issue, entries)}
-    ${notes}
+    ${renderContents(issue, entries, featured)}
+    ${renderSpotlight(featured)}
+    ${renderBody(issue, entries)}
     ${renderPager(issues, prev, next)}
   `;
+  bindContentsLayout();
   renderArchive(issues, meta.date);
 }
 

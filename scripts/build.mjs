@@ -153,7 +153,6 @@ function itemMarkdown(it, heading) {
   if (tips.length === 1) lines.push(`**実用Tips:** ${tips[0]}`, "");
   else if (tips.length > 1) lines.push("**実用Tips:**", "", ...tips.map((t) => `- ${t}`), "");
   if (it.code) lines.push("```" + (it.code.lang ?? ""), it.code.content.replace(/\n$/, ""), "```", "");
-  if (it.reason) lines.splice(2, 0, `*選定理由: ${it.reason}*`, "");
   if (it.url) {
     const extra = (it.links ?? []).map((l) => `[${l.label}](${l.url})`);
     lines.push(`引用元: [${it.author}](${it.url})${it.lang ? `（${it.lang === "en" ? "英語" : "日本語"}）` : ""}${extra.length ? `　補足: ${extra.join("、")}` : ""}`, `<${it.url}>`, ...(it.related?.length ? [`関連: ${it.related.map((r) => `[${r.author}](${r.url})`).join("、")}`, ""] : []), "");
@@ -164,6 +163,7 @@ function itemMarkdown(it, heading) {
 }
 
 export function toMarkdown(issue, issueNo) {
+  // reason（選定理由）と notes（収集メモ）は作り手向けなので、ここには出さない。
   const lines = [`# ${issue.title}`, "", `第${issueNo}号（${issue.date}）${issue.sample ? " ※サンプル号です。実際の投稿ではありません" : ""}`, ""];
   if (issue.period) lines.push(`*${issue.period}*`, "");
   if (issue.intro) lines.push(issue.intro, "");
@@ -173,7 +173,6 @@ export function toMarkdown(issue, issueNo) {
     lines.push(`## ${sec.name}`, "");
     for (const it of sec.items) lines.push(...itemMarkdown(it, "###"));
   }
-  if (issue.notes?.length) lines.push("## 収集メモ", "", ...issue.notes.map((n) => `- ${n}`), "");
   return lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
 }
 

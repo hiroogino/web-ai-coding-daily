@@ -41,7 +41,7 @@
   --font-size-md: 1.125rem;
   --font-size-lg: 1.375rem;
   --font-size-xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
-  --font-size-masthead: clamp(2.5rem, 1.2rem + 5.5vw, 5.5rem);
+  --font-size-masthead: clamp(2rem, 1.1rem + 2.4vw, 3.25rem);
   --font-size-display: clamp(3rem, 1.5rem + 7vw, 7.5rem);
   --font-size-code: 0.9em;
   --font-size-code-block: 0.8125rem;
@@ -69,8 +69,9 @@
   --space-8: 4.5rem;
   --space-9: 6rem;
 
-  --space-page-max: 80rem;
-  --space-page-pad: clamp(1.25rem, 0.5rem + 3vw, 4rem);
+  /* 1段の本文幅。余白を含めて 840px 前後に収める */
+  --space-page-max: 52.5rem;
+  --space-page-pad: clamp(1.25rem, 0.4rem + 1.5vw, 2rem);
   --space-column-gap: var(--space-7);
   --space-lead-max: 48rem;
   --space-notes-max: 52rem;
