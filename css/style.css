@@ -48,8 +48,9 @@
     font-size: var(--font-size-base);
     line-height: 1.9;
     line-break: strict;
-    word-break: auto-phrase;
-    overflow-wrap: break-word;
+    /* 本文は通常の折り返し。auto-phrase は文節を保つ代わりに右端が空きやすい */
+    word-break: normal;
+    overflow-wrap: anywhere;
     text-spacing-trim: trim-start;
   }
 
@@ -260,7 +261,8 @@
     font-weight: 500;
     line-height: 1.7;
     color: var(--color-muted);
-    word-break: auto-phrase;
+    word-break: normal;
+    overflow-wrap: anywhere;
   }
 
   .issue-period {
@@ -273,6 +275,8 @@
     max-width: var(--space-lead-max);
     font-size: var(--font-size-md);
     color: var(--color-text);
+    word-break: normal;
+    overflow-wrap: anywhere;
   }
 
   .contents {
@@ -483,6 +487,7 @@
     line-height: 1.5;
     margin-block-end: var(--space-3);
     text-wrap: balance;
+    word-break: auto-phrase;
     overflow-wrap: break-word;
   }
 
@@ -515,6 +520,8 @@
   .tip__summary {
     font-size: var(--font-size-base);
     color: var(--color-text);
+    word-break: normal;
+    overflow-wrap: anywhere;
   }
 
   .tip__tips {
@@ -524,6 +531,8 @@
     font-size: var(--font-size-sm);
     line-height: 1.8;
     color: var(--color-text);
+    word-break: normal;
+    overflow-wrap: anywhere;
   }
 
   .tip__tips-label {
@@ -927,6 +936,17 @@
     clip-path: inset(50%);
     white-space: nowrap;
     border: var(--border-width-none);
+  }
+
+  /* ハイフン付き英数はハイフンでは割らない。行幅を超える語だけ中で折る */
+  .token-nowrap {
+    display: inline-block;
+    max-width: 100%;
+    min-width: min(100%, max-content);
+    overflow-wrap: anywhere;
+    word-break: normal;
+    text-wrap: wrap;
+    vertical-align: baseline;
   }
 }
 
