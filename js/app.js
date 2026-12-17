@@ -154,6 +154,7 @@ function spotlightHeading(count) {
 }
 
 function renderSpotlight(featured) {
+  if (!featured.length) return "";
   const heading = spotlightHeading(featured.length);
   const links = featured
     .map(({ it, rank, match }) => {
@@ -187,18 +188,14 @@ function renderBody(issue, entries) {
     </div>`;
 }
 
-function renderContents(issue, entries, featured) {
+function renderContents(issue, entries) {
   const wide = window.matchMedia(CONTENTS_WIDE).matches;
-  const cats = [
-    { id: "spotlight-title", name: spotlightHeading(featured.length) },
-    ...issue.sections.map((s, si) => ({ id: `sec-${si}`, name: s.name })),
-  ];
+  const cats = issue.sections.map((s, si) => ({ id: `sec-${si}`, name: s.name }));
   const catList = cats
     .map((c) => `<li><a href="#${c.id}">${esc(c.name)}</a></li>`)
     .join("");
-  const groups = [
-    `<div class="contents__group"><a class="contents__name" href="#spotlight-title">${esc(spotlightHeading(featured.length))}</a></div>`,
-    ...issue.sections.map((sec, si) => {
+  const groups = issue.sections
+    .map((sec, si) => {
       const items = entries.filter((e) => e.si === si);
       return `<div class="contents__group"><a class="contents__name" href="#sec-${si}">${esc(sec.name)}</a>
         <ol class="contents__list">${items
@@ -207,8 +204,8 @@ function renderContents(issue, entries, featured) {
               `<li><a href="#${e.id}"><span class="contents__no">${esc(e.no)}</span><span class="contents__text">${inline(e.it.headline)}</span></a></li>`
           )
           .join("")}</ol></div>`;
-    }),
-  ].join("");
+    })
+    .join("");
   return `<nav class="contents${wide ? " contents--wide" : ""}" aria-labelledby="contents-title">
       <h2 class="contents__title" id="contents-title">本日の目次</h2>
       <ol class="contents__cats">${catList}</ol>
@@ -284,8 +281,8 @@ function renderIssue(issue, meta, issues) {
     ${issue.sample ? `<p class="sample-banner" role="note"><strong>サンプル</strong>この号は表示確認用の見本です。実際のX投稿ではありません。</p>` : ""}
     ${periodLabel ? `<p class="issue-meta">${esc(periodLabel)}</p>` : ""}
     ${issue.intro ? `<p class="lead">${inline(issue.intro)}</p>` : ""}
-    ${renderContents(issue, entries, featured)}
     ${renderSpotlight(featured)}
+    ${renderContents(issue, entries)}
     ${renderBody(issue, entries)}
     ${renderPager(issues, prev, next)}
   `;
