@@ -1,7 +1,13 @@
 {
   "site_name": "Web開発＆AIコーディング デイリーレポート",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "issues": [
+    {
+      "date": "2026-12-18",
+      "title": "【2026/12/18 Web開発＆AIコーディング デイリーレポート】",
+      "top": "TypeScript 7.1 リリース：content mappers で .vue/.astro/.svelte/.mdx も型チェック、ビルド時間17〜54%短縮",
+      "count": 21
+    },
     {
       "date": "2026-12-17",
       "title": "【2026/12/17 Web開発＆AIコーディング デイリーレポート】",
