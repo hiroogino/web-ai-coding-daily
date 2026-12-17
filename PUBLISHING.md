@@ -64,7 +64,7 @@ push の後に GitHub Actions（`Rebuild index and posts`）が `build.mjs` を�
 | --- | --- | --- |
 | `date` | ○ | `YYYY-MM-DD`。ファイル名と一致 |
 | `title` | ○ | `【YYYY/MM/DD Web開発＆AIコーディング デイリーレポート】` に完全一致（`date` から決まる） |
-| `top3` | ○ | 1〜3件（通常3件）。順番が順位。`sections` の記事を再掲してよい（セクション側に「TOP n」の印が付く） |
+| `top3` | ○ | 1〜3件（通常3件）。順番が順位。`sections` の記事を再掲してよい。画面では本文を重ねて出さず、冒頭は各記事への見出しリンクだけになる |
 | `sections[].name` / `.items` | ○ | 1件以上のセクション。名前は通常「Web開発トレンド」「AIコーディングツール」、該当があれば「国内の実践Tips」 |
 | `headline` `summary` `tips` | ○ | 見出し／1〜2行の要約／実用Tips |
 | `author` `url` | ○ | `@ユーザー名` と**完全な**X投稿URL `https://x.com/<ユーザー名>/status/<数字>`（クエリ `?s=20` や末尾 `/` は不可）。ユーザー名は両者で一致させる |
@@ -72,8 +72,8 @@ push の後に GitHub Actions（`Rebuild index and posts`）が `build.mjs` を�
 | `related` | 任意 | 関連投稿 `[{author, url}]`。形式は `author`/`url` と同じ |
 | `code` | 任意 | `{ "lang": "ts", "content": "…" }` 短いコード例 |
 | `links` | 任意 | 公式ブログなど補足リンク `[{label, url}]`（X投稿の代わりにはならない） |
-| `reason` | 任意 | top3 のみ。選定理由 |
-| `period` / `notes` / `intro` | 任意 | 対象期間／収集メモ（文字列の配列）／リード文 |
+| `reason` | 任意 | 選定理由。JSON には残せるが、画面と `posts/*.md` には出さない |
+| `period` / `notes` / `intro` | 任意 | 対象期間／収集メモ（文字列の配列）／リード文。`notes` は画面と `posts/*.md` に出さない。`period` は画面で「対象：12月16日7:30〜17日7:30（日本時間）」に整形する |
 | `issue` | 任意 | 通常は**書かない**（古い順の連番が自動で付く） |
 | `sample` | — | サンプル号のみ。実号には書かない |
 

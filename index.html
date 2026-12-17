@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Web開発＆AIコーディング デイリーレポート</title>
-    <meta name="description" content="X（旧Twitter）の英語・日本語の投稿から、Web開発の最新トレンドとAIコーディングツールの実用情報を毎朝まとめる、新聞風のデイリーレポートです。" />
+    <meta name="description" content="X（旧Twitter）の英語・日本語の投稿から、Web開発の最新トレンドとAIコーディングツールの実用情報を毎朝まとめるデイリーレポートです。" />
     <meta name="color-scheme" content="light" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
@@ -31,10 +31,7 @@
 
     <div class="page">
       <header class="masthead">
-        <div class="masthead__ears" aria-hidden="true">
-          <span class="masthead__ear label">Web Dev &amp; AI Coding Daily</span>
-          <span class="masthead__ear masthead__ear--end label">X の英語・日本語の投稿から毎朝まとめる</span>
-        </div>
+        <p class="masthead__ears">X の英語・日本語の投稿から毎朝まとめる</p>
         <nav class="site-nav" aria-label="サイト">
           <a href="./" aria-current="page">最新号</a>
           <a href="archive.html">バックナンバー</a>
@@ -45,15 +42,15 @@
 
         <dl class="dateline">
           <div class="dateline__cell">
-            <dt class="label">Date</dt>
+            <dt class="visually-hidden">日付</dt>
             <dd class="dateline__date" id="issue-date"></dd>
           </div>
           <div class="dateline__cell">
-            <dt class="label">Issue</dt>
+            <dt class="visually-hidden">号数</dt>
             <dd class="dateline__no" id="issue-no"></dd>
           </div>
           <div class="dateline__cell dateline__cell--end">
-            <dt class="label">Items</dt>
+            <dt class="visually-hidden">件数</dt>
             <dd class="dateline__count" id="issue-count"></dd>
           </div>
         </dl>
@@ -66,7 +63,6 @@
         <div id="issue"></div>
 
         <section class="archive" id="archive" aria-labelledby="archive-title" hidden>
-          <p class="label section-label" aria-hidden="true">Archive</p>
           <h2 class="archive__title" id="archive-title">バックナンバー</h2>
           <ol class="archive__list" id="archive-list"></ol>
           <p class="archive__more"><a href="archive.html">バックナンバーをすべて見る</a></p>
@@ -76,11 +72,7 @@
 
     <footer class="colophon">
       <div class="colophon__inner">
-        <p class="label colophon__label" aria-hidden="true">Web Dev &amp; AI Coding Daily</p>
-        <div class="colophon__grid">
-          <p class="colophon__display" lang="en">Ship it daily<span class="accent-dot">.</span></p>
-          <p class="colophon__text">X（旧Twitter）の投稿から、Web開発のトレンドとAIコーディングツールの実用情報を毎朝まとめています。内容は各引用元の投稿をご確認ください。</p>
-        </div>
+        <p class="colophon__text">X（旧Twitter）の投稿から、Web開発のトレンドとAIコーディングツールの実用情報を毎朝まとめています。内容は各引用元の投稿をご確認ください。</p>
       </div>
     </footer>
 

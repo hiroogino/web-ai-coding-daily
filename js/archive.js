@@ -74,8 +74,8 @@ function render(issues, requestedPage) {
   if (here !== canonical) history.replaceState(null, "", canonical);
 
   $("archive-total").textContent = `全${issues.length}号`;
-  $("archive-page").textContent = `${current} / ${pages}`;
-  $("archive-latest").textContent = issues[0]?.date ?? "";
+  $("archive-page").textContent = `${current} / ${pages}ページ`;
+  $("archive-latest").textContent = issues[0] ? formatDateShort(issues[0].date) : "";
   document.title =
     current > 1 ? `バックナンバー ${current}ページ｜${SITE_NAME}` : `バックナンバー｜${SITE_NAME}`;
 
