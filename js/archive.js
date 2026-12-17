@@ -17,6 +17,12 @@ function esc(str) {
     .replaceAll("'", "&#39;");
 }
 
+const HYPHEN_TOKEN = /(?:-{1,2})?[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+|-{1,2}[A-Za-z0-9]+(?![A-Za-z0-9-])/g;
+
+function protectHyphens(escaped) {
+  return escaped.replace(HYPHEN_TOKEN, (token) => `<span class="token-nowrap">${token}</span>`);
+}
+
 function showStatus(message, isError = false) {
   const el = $("status");
   el.hidden = false;
@@ -29,7 +35,7 @@ function rowHtml(iss) {
   return `<li class="archive__item">
       <a href="./?date=${encodeURIComponent(iss.date)}">
         <time class="archive__date" datetime="${esc(iss.date)}">${formatDateShort(iss.date)}</time>
-        <span class="archive__lead"><span class="archive__headline">${esc(headline)}</span></span>
+        <span class="archive__lead"><span class="archive__headline">${protectHyphens(esc(headline))}</span></span>
         <span class="archive__count">${esc(iss.count ?? 0)}件</span>
       </a>
     </li>`;

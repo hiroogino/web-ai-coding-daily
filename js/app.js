@@ -25,6 +25,17 @@ function esc(str) {
     .replaceAll("'", "&#39;");
 }
 
+/**
+ * ハイフン付きの英数トークン（CVE-2025-29927、x-forwarded-for、--system-chrome など）。
+ * 先頭のフラグ用ハイフンも一塊に含める。ASCII の `-` はそのまま残す。
+ */
+const HYPHEN_TOKEN = /(?:-{1,2})?[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+|-{1,2}[A-Za-z0-9]+(?![A-Za-z0-9-])/g;
+
+/** エスケープ済みテキストのハイフン付き英数を、途中で割れない span で包む */
+function protectHyphens(escaped) {
+  return escaped.replace(HYPHEN_TOKEN, (token) => `<span class="token-nowrap">${token}</span>`);
+}
+
 /** `code` と [label](https://…) だけを HTML にする。それ以外はすべてエスケープ */
 function inline(text) {
   const s = String(text);
@@ -32,14 +43,15 @@ function inline(text) {
   let out = "";
   let last = 0;
   for (const m of s.matchAll(re)) {
-    out += esc(s.slice(last, m.index));
-    out +=
-      m[1] !== undefined
-        ? `<code>${esc(m[1])}</code>`
-        : `<a href="${esc(m[3])}" rel="noopener noreferrer" target="_blank">${esc(m[2])}<span class="visually-hidden">（新しいタブで開く）</span></a>`;
+    out += protectHyphens(esc(s.slice(last, m.index)));
+    if (m[1] !== undefined) {
+      out += `<code>${protectHyphens(esc(m[1]))}</code>`;
+    } else {
+      out += `<a href="${esc(m[3])}" rel="noopener noreferrer" target="_blank">${protectHyphens(esc(m[2]))}<span class="visually-hidden">（新しいタブで開く）</span></a>`;
+    }
     last = m.index + m[0].length;
   }
-  return out + esc(s.slice(last));
+  return out + protectHyphens(esc(s.slice(last)));
 }
 
 const pad2 = (n) => String(n).padStart(2, "0");
@@ -254,7 +266,7 @@ function renderArchive(issues, currentDate) {
       return `<li class="archive__item${current ? " archive__item--current" : ""}">
           <a href="${issueHref(iss.date)}"${current ? ' aria-current="page"' : ""}>
             <time class="archive__date" datetime="${esc(iss.date)}">${formatDateShort(iss.date)}</time>
-            <span class="archive__lead"><span class="archive__headline">${esc(headline)}</span></span>
+            <span class="archive__lead"><span class="archive__headline">${protectHyphens(esc(headline))}</span></span>
             <span class="archive__count">${esc(iss.count ?? 0)}件</span>
           </a>
         </li>`;
