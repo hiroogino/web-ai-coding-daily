@@ -1,7 +1,13 @@
 {
   "site_name": "Web開発＆AIコーディング デイリーレポート",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "issues": [
+    {
+      "date": "2026-12-19",
+      "title": "【2026/12/19 Web開発＆AIコーディング デイリーレポート】",
+      "top": "Bun v1.5 リリース：`bun compile` のAOTコンパイル、ESLint互換の `bun lint`、TypeScript 7.1対応の `bun check` など",
+      "count": 27
+    },
     {
       "date": "2026-12-18",
       "title": "【2026/12/18 Web開発＆AIコーディング デイリーレポート】",
