@@ -1,7 +1,13 @@
 {
   "site_name": "Web開発＆AIコーディング デイリーレポート",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "issues": [
+    {
+      "date": "2026-12-25",
+      "title": "【2026/12/25 Web開発＆AIコーディング デイリーレポート】",
+      "top": "Vite 8.5 の最初のベータを公開：実験的な import attributes 対応と、新しい renderBundle フック",
+      "count": 13
+    },
     {
       "date": "2026-12-24",
       "title": "【2026/12/24 Web開発＆AIコーディング デイリーレポート】",
